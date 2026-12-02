@@ -15,28 +15,3 @@ export const ninongs = [
   'Mark Kim Silvosa', 'Arvel Kent Subayno', 'Camelo Melgo', 'Carl Gabutin',
   'Romeony Manos', 'Keith Kershaw', 'Kent Ivory Bonilla', 'Aljun Monsanto',
 ]
-
-export const godparentColors = [
-  ['Cloud White', '#f7f5ee'], ['Soft Cream', '#f1e4cd'],
-]
-
-export const guestColors = [
-  ['Linen Beige', '#e8d5bd'], ['Greige Mist', '#cbbdaf'], ['Warm Taupe', '#ae9278'],
-]
-
-export const healthReminders = [
-  ['no-kisses', 'No kisses, please!', 'Let’s show our love with smiles instead.'],
-  ['smoke-free', 'Keep it smoke-free', 'Please refrain from smoking around our little one.'],
-  ['clean-hands', 'Clean hands, happy baby!', 'Kindly sanitize your hands before touching or holding the baby.'],
-  ['wear-mask', 'Feeling under the weather?', 'Please wear a mask if you have a cold or are feeling unwell.'],
-]
-
-export const gifts = [
-  ['formula', 'Similac TimmiCare', '0–12 months'],
-  ['clothes', 'Clothes', '6 months and up'],
-  ['cash', 'Cash Gift'],
-  ['mustela', 'Mustela Products'],
-  ['toys', 'Educational Toys'],
-  ['wipes', 'Kleenfant Wipes'],
-  ['diapers', 'Hoppi Diaper', 'Small size'],
-]

@@ -1,0 +1,74 @@
+{
+  "2": {
+    "join": {"box":[84.35,140.99,212],"runs":[{"text":"Please join us for the","fontSize":14.66,"color":"#fda78c","italic":true,"height":1}]},
+    "of": {"box":[165.37,212.95,55.25],"runs":[{"text":"of","fontSize":15.99,"color":"#fda78c","italic":true,"height":1}]},
+    "name": {"box":[84.56,235.18,216.86],"runs":[{"text":"Akira Elise","fontSize":31.42,"color":"#f7899c","script":true,"spacing":0.218,"height":1.06}]},
+    "venue": {"box":[96.89,365.73,192.21],"runs":[{"text":"Fitzgerald Event Venue and Rental","fontSize":10.65,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.2},{"text":"\nSurigao City","fontSize":10.65,"color":"#f7899c","spacing":0.12,"height":1.2}]},
+    "date": {"box":[94.25,308.53,197.49],"runs":[{"text":"December 21, 2026","fontSize":12.78,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.18}]},
+    "time": {"box":[96.89,328.18,192.21],"runs":[{"text":"at 3:30 pm","fontSize":10.65,"color":"#fda78c","spacing":0.12,"height":1.18}]},
+    "weekday": {"box":[96.89,287.32,192.21],"runs":[{"text":"monday","fontSize":10.65,"color":"#fda78c","spacing":0.12,"height":1.18}]},
+    "title": {"box":[100.97,179.57,184.04],"runs":[{"text":"dedication","fontSize":20.74,"color":"#f7899c","bold":true,"spacing":0.218,"height":1.06}]}
+  },
+  "3": {
+    "verse": {"box":[132.3,396.69,128.43],"runs":[{"text":"Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.” - Psalm 127:3","fontSize":9.96,"color":"#545454","spacing":0.107,"height":1.25}]}
+  },
+  "4": {
+    "map": {"box":[36.05,509.66,321.27],"runs":[{"text":"google map","fontSize":12.24,"color":"#545454","spacing":0.107,"height":1.25}]},
+    "venue": {"box":[84.52,358.29,219.8],"runs":[{"text":"Fitzgerald’s\n","fontSize":33.59,"color":"#ffb1c0","script":true,"spacing":0.107,"height":1.25},{"text":"Event Venue & Rental","fontSize":14.64,"color":"#ffb1c0","spacing":0.107,"height":1.25}]},
+    "address": {"box":[110.64,446.42,177.66],"runs":[{"text":"Purok-4 Brgy. Lipata, Surigao City, Philippines, 8400","fontSize":11.48,"color":"#545454","spacing":0.107,"height":1.25}]},
+    "title": {"box":[84.53,97.34,203.95],"runs":[{"text":"Location","fontSize":30.56,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]}
+  },
+  "5": {
+    "names": {"box":[85.63,141,221.09],"runs":[{"text":"Strawberry Kate Junio\nKathleen Felisilda\nEmmie Rendon\ndhenny laureano\ndanina mabel lim\nloren jade abian\njessa malacay\nguren silvosa\nmaddie pacca\nfarrah mae bagnol\nalona rizzi calub\ncieba mariel gabutin\nkheycee manos\ncris mae kershaw\nRoxy Joyce Monsanto\nEmelia Ruaya","fontSize":12,"color":"#a9bb5d","bold":true,"spacing":0.12,"height":1.25}]},
+    "title": {"box":[112.58,81.8,160.37],"runs":[{"text":"Ninangs","fontSize":26.42,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
+    "eyebrow": {"box":[60.7,52.39,271.83],"runs":[{"text":"Our beloved","fontSize":13.65,"color":"#fda78c","italic":true,"height":1}]}
+  },
+  "6": {
+    "names": {"box":[68.64,194.56,247.33],"runs":[{"text":"mars danelle bunsilaw\nkeyrwin felisilda\njared ziff\njacint ziff\njasper ziff\nhaniel abian\nbrylle anthony requillo\nmohajer pacca\nmark kim silvosa\narvel kent subayno\ncamelo melgo\ncarl gabutin\nromeony manos\nkeith kershaw\nkent ivory bonilla\nAljun Monsanto","fontSize":13.25,"color":"#a9bb5d","bold":true,"spacing":0.12,"height":1.25}]},
+    "title": {"box":[98.3,140.69,179.4],"runs":[{"text":"Ninongs","fontSize":29.56,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
+    "eyebrow": {"box":[40.26,105.56,304.09],"runs":[{"text":"Our beloved","fontSize":15.27,"color":"#fda78c","italic":true,"height":1}]}
+  },
+  "7": {
+    "cloud": {"box":[221.14,312.97,55.81],"runs":[{"text":"Cloud\nWhite","fontSize":9.34,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.2}]},
+    "cream": {"box":[285.99,312.97,55.81],"runs":[{"text":"Soft\nCream","fontSize":9.34,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.2}]},
+    "linen": {"box":[108.02,473.51,50.91],"runs":[{"text":"Linen\nBeige","fontSize":8.52,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.2}]},
+    "greige": {"box":[172.44,473.51,50.91],"runs":[{"text":"Greige\nMist","fontSize":8.52,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.2}]},
+    "taupe": {"box":[235.03,473.51,50.91],"runs":[{"text":"Warm\nTaupe","fontSize":8.52,"color":"#f7899c","bold":true,"spacing":0.12,"height":1.2}]},
+    "title": {"box":[106.16,96.06,175.4],"runs":[{"text":"Dress Code","fontSize":25.8,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
+    "intro": {"box":[75.5,144.62,248.24],"runs":[{"text":"As we celebrate our little one's special day, we'd love for you to dress in these lovely shades.","fontSize":12,"color":"#fda78c","italic":true,"height":1}]},
+    "palette": {"box":[215.06,222.42,130.88],"runs":[{"text":"Color Palette ","fontSize":13.33,"color":"#fda78c","italic":true,"height":1}]},
+    "guests": {"box":[122.77,374.26,153.68],"runs":[{"text":"For Guests","fontSize":13.33,"color":"#a9bb5d","italic":true,"height":1}]},
+    "godparents": {"box":[122.77,185.29,153.68],"runs":[{"text":"For the Godparents","fontSize":13.33,"color":"#a9bb5d","italic":true,"height":1}]}
+  },
+  "8": {
+    "title": {"box":[81.53,80.48,234.48],"runs":[{"text":"Health Protocol","fontSize":20.54,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
+    "intro": {"box":[59.86,129.34,291.33],"runs":[{"text":"Tiny hands, tiny feet, and a little one so sweet! Help us keep our precious blessing safe with these gentle reminders.","fontSize":12.1,"color":"#fda78c","italic":true,"height":1}]},
+    "kisses": {"box":[69.56,256.08,114.03],"runs":[{"text":"No kisses, please!\n","fontSize":13.64,"color":"#a9bb5d","italic":true,"height":1},{"text":"Let’s show our love with smiles instead.","fontSize":10.56,"color":"#fda78c","italic":true,"height":1}]},
+    "smoke": {"box":[205.98,256.08,111.84],"runs":[{"text":"Keep it smoke-free\n","fontSize":13.64,"color":"#a9bb5d","italic":true,"height":1},{"text":"Please refrain from smoking around our little one","fontSize":10.56,"color":"#fda78c","italic":true,"height":1}]},
+    "hands": {"box":[67.01,387.24,116.93],"runs":[{"text":"Clean hands, happy baby!\n","fontSize":13.64,"color":"#a9bb5d","italic":true,"height":1},{"text":"\n","fontSize":7.49,"color":"#a9bb5d","italic":true,"height":1},{"text":"Kindly sanitize your hands before touching or holding the baby","fontSize":10.56,"color":"#fda78c","italic":true,"height":1}]},
+    "mask": {"box":[204.88,390.55,115.48],"runs":[{"text":"Feeling under the weather? \n","fontSize":13.64,"color":"#a9bb5d","italic":true,"height":1},{"text":"Please wear a mask if you have a cold or are feeling unwell.","fontSize":10.56,"color":"#fda78c","italic":true,"height":1}]},
+    "closing": {"box":[95.05,478.28,197.28],"runs":[{"text":"Your love and understanding mean the world to us. Thank you for keeping our little one safe! ♡","fontSize":10.77,"color":"#fda78c","italic":true,"height":1}]}
+  },
+  "9": {
+    "formula": {"box":[82.02,320.46,60.31],"runs":[{"text":"Similac \nTimmiCare \n(0–12 months)","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "clothes": {"box":[140.93,320.46,60.31],"runs":[{"text":"Clothes\n(6 months up)","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "cash": {"box":[199.86,320.46,60.31],"runs":[{"text":"Cash\nGift","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "mustela": {"box":[255.84,320.46,60.31],"runs":[{"text":"Mustela\nProducts","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "toys": {"box":[87.87,429.38,60.31],"runs":[{"text":"Educational\nToys","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "wipes": {"box":[162.56,429.38,60.31],"runs":[{"text":"Kleenfant \nWipes","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "diapers": {"box":[243.01,429.38,60.31],"runs":[{"text":"Hoppi Diaper\n(Small Size)","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "title": {"box":[112.57,128.42,171.7],"runs":[{"text":"Gift Guide","fontSize":25.8,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
+    "intro": {"box":[70.19,191.8,252.66],"runs":[{"text":"Your presence is the sweetest gift of all! But if you wish to bring a little something, here are a few thoughtful ideas for our baby girl.","fontSize":10.67,"color":"#fda78c","italic":true,"height":1}]},
+    "closing": {"box":[127.48,467.05,141.9],"runs":[{"text":"Every little gift is appreciated, but your love \nand prayers mean the most!","fontSize":10.67,"color":"#fda78c","italic":true,"height":1}]}
+  },
+  "10": {
+    "title": {"box":[108.33,116.08,182.1],"runs":[{"text":"Countdown","fontSize":30,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
+    "intro": {"box":[83,172.58,252.27],"runs":[{"text":"Counting down to our baby girl's baptism","fontSize":13.95,"color":"#fda78c","italic":true,"height":1}]},
+    "blessing": {"box":[78.12,285.33,252.27],"runs":[{"text":"A precious little soul, a beautiful journey of faith, and a lifetime of blessings.","fontSize":13.95,"color":"#fda78c","italic":true,"height":1}]},
+    "closing": {"box":[78.12,476.69,252.27],"runs":[{"text":"We can’t wait to celebrate with you!","fontSize":12.4,"color":"#fda78c","italic":true,"height":1}]}
+  },
+  "11": {
+    "intro": {"box":[82.1,170.37,232.64],"runs":[{"text":"Little blessings are even sweeter when shared with loved ones. We'd be honored to have you join us for this special celebration.","fontSize":12,"color":"#fda78c","italic":true,"height":1}]},
+    "title": {"box":[141.09,94.99,114.68],"runs":[{"text":"RSVP","fontSize":40,"color":"#a9bb5d","height":0.88}]}
+  }
+}

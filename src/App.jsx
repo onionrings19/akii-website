@@ -1,304 +1,181 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { domAnimation, LazyMotion, MotionConfig, useReducedMotion } from 'motion/react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import Envelope from './components/Envelope.jsx'
-import ScrollReveal from './components/ScrollReveal.jsx'
 import Countdown from './components/Countdown.jsx'
+import FallingPetals from './components/FallingPetals.jsx'
 import Rsvp from './components/Rsvp.jsx'
-import {
-  eventDate, venueQuery, ninangs, ninongs, godparentColors, guestColors, healthReminders, gifts,
-} from './invitation.js'
+import ScrollReveal from './components/ScrollReveal.jsx'
+import { DesignArtwork, DesignText } from './components/DesignLayers.jsx'
+import { eventDate, venueQuery, ninangs, ninongs } from './invitation.js'
 
-function Art({ name, alt = '', className = '' }) {
-  return <img src={`/art/${name}.webp`} alt={alt} className={className} loading="lazy" decoding="async" />
-}
+const sections = ['dedication', 'verse', 'location', 'ninangs', 'ninongs', 'dress-code', 'health-protocol', 'gift-guide', 'countdown', 'rsvp']
 
-const frameArt = {
-  arch: [['lily-corner', 'top-left'], ['pink-blossoms', 'top-center'], ['flower-stem', 'bottom-right']],
-  step: [['step-flowers', 'top-right'], ['pink-blossoms', 'top-center'], ['step-flowers', 'bottom-left']],
-}
-
-function Panel({ id, variant = 'arch', children, decoration = frameArt[variant] ?? [], className = '' }) {
+function Panel({ page, children }) {
+  const id = sections[page - 2]
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`panel panel-${variant} ${className}`}>
-      <div className="panel-frame" aria-hidden="true" />
-      {decoration.map(([name, position], index) => (
-        <ScrollReveal
-          key={position}
-          className={`panel-decoration decoration-${position}`}
-          side={position.endsWith('left') ? 'left' : position.endsWith('right') ? 'right' : undefined}
-          delay={index * 0.07}
-        >
-          <Art name={name} />
-        </ScrollReveal>
-      ))}
-      <div className="panel-content">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="design-page">
+      {page === 11 && <div className="rsvp-paper" aria-hidden="true"><div /><div /><div /></div>}
+      <DesignArtwork page={page} />
+      {children}
     </section>
   )
 }
 
-function Heading({ id, children, kicker, green = false }) {
-  return (
-    <ScrollReveal className="panel-heading">
-      {kicker && <p className="kicker">{kicker}</p>}
-      <h2 id={`${id}-title`} className={green ? 'green-heading' : undefined}>{children}</h2>
-      <div className="gold-line" aria-hidden="true" />
-    </ScrollReveal>
-  )
+function Heading({ page, className = '' }) {
+  return <DesignText as="h2" id={`${sections[page - 2]}-title`} page={page} item="title" className={`page-heading ${className}`} />
 }
 
 function Dedication() {
   return (
-    <Panel
-      id="dedication"
-      variant="gold"
-      decoration={[[ 'rose-corner', 'top-left' ], [ 'small-rose', 'mid-right' ], [ 'garden-wreath', 'bottom-center' ]]}
-    >
-      <ScrollReveal>
-        <Art name="book" className="dedication-book" />
-        <p className="kicker">Please join us for the</p>
-        <p className="dedication-label">Dedication</p>
-        <p className="kicker dedication-of">of</p>
-        <h1 id="dedication-title" tabIndex={-1}>Akira Elise</h1>
-      </ScrollReveal>
-      <ScrollReveal delay={0.08}>
-        <time className="dedication-time" dateTime={eventDate}>
-          <span>Monday</span>
-          <strong>December 21, 2026</strong>
-          <span>at 3:30 PM</span>
-        </time>
-        <div className="gold-line" aria-hidden="true" />
-        <p className="dedication-place"><strong>Fitzgerald Event Venue and Rental</strong><br />Surigao City</p>
-      </ScrollReveal>
+    <Panel page={2}>
+      <DesignText page={2} item="join" />
+      <DesignText page={2} item="title" caps className="dedication-label" />
+      <DesignText page={2} item="of" />
+      <DesignText page={2} item="name" as="h1" id="dedication-title" tabIndex={-1} className="dedication-name" delay={.08} />
+      <DesignText page={2} item="weekday" caps />
+      <DesignText page={2} item="date" caps><time dateTime={eventDate}>December 21, 2026</time></DesignText>
+      <DesignText page={2} item="time" caps />
+      <DesignText page={2} item="venue" className="dedication-venue" delay={.11}>
+        Fitzgerald Event Venue and<br />Rental<br /><span>Surigao City</span>
+      </DesignText>
     </Panel>
   )
 }
 
 function Verse() {
   return (
-    <Panel
-      id="verse"
-      variant="verse"
-      decoration={[['pink-blossoms', 'top-center'], ['petals', 'scattered'], ['pink-flower', 'lower-left']]}
-    >
+    <Panel page={3}>
+      <FallingPetals variant="verse" />
       <h2 id="verse-title" className="sr-only">Psalm 127:3</h2>
-      <ScrollReveal>
-        <Art name="portrait-verse" alt="Akira Elise asleep in a lavender floral arrangement" className="verse-portrait" />
-      </ScrollReveal>
-      <ScrollReveal delay={0.09}>
-        <blockquote>“Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.”</blockquote>
-        <p className="verse-citation">Psalm 127:3</p>
-      </ScrollReveal>
+      <DesignText page={3} item="verse" as="blockquote" className="verse-copy">
+        “Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.”<br />
+        <cite>Psalm 127:3</cite>
+      </DesignText>
     </Panel>
   )
 }
 
 function Location() {
   return (
-    <Panel id="location">
-      <Heading id="location">Location</Heading>
-      <ScrollReveal side="left" delay={0.05}>
-        <Art name="venue" alt="Watercolor illustration of the venue and pool" className="venue-art" />
-      </ScrollReveal>
-      <ScrollReveal delay={0.09}>
-        <p className="venue-name">Fitzgerald’s</p>
-        <p className="venue-subtitle">Event Venue &amp; Rental</p>
-        <address>Purok 4, Barangay Lipata<br />Surigao City, Philippines 8400</address>
-        <a className="action map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueQuery)}`} target="_blank" rel="noopener noreferrer">
+    <Panel page={4}>
+      <Heading page={4} />
+      <DesignText page={4} item="venue" className="venue-heading" />
+      <DesignText page={4} item="address" as="address">
+        Purok 4, Barangay Lipata,<br />Surigao City, Philippines,<br />8400
+      </DesignText>
+      <DesignText page={4} item="map">
+        <a className="map-link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueQuery)}`} target="_blank" rel="noopener noreferrer">
           Google Maps
         </a>
-      </ScrollReveal>
+      </DesignText>
     </Panel>
   )
 }
 
-function Sponsors({ id, title, names, variant, decoration }) {
+function Sponsors({ page, names }) {
   return (
-    <Panel id={id} variant={variant} decoration={decoration} className="sponsor-panel">
-      <Heading id={id} kicker="Our beloved">{title}</Heading>
-      <ScrollReveal delay={0.08}>
-        <ul className="sponsors">{names.map(name => <li key={name}>{name}</li>)}</ul>
-      </ScrollReveal>
+    <Panel page={page}>
+      <DesignText page={page} item="eyebrow" />
+      <Heading page={page} />
+      <DesignText page={page} item="names" as="ul" caps className="sponsor-list" delay={.08}>
+        {names.map(name => <li key={name}>{name}</li>)}
+      </DesignText>
     </Panel>
   )
 }
 
-function Palette({ colors }) {
-  return (
-    <ul className="palette">
-      {colors.map(([name, color]) => (
-        <li key={name}>
-          <span className="swatch" style={{ '--swatch': color }} aria-hidden="true" />
-          <span>{name}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
+const dressLabels = ['godparents', 'palette', 'cloud', 'cream', 'guests', 'linen', 'greige', 'taupe']
+const careItems = ['kisses', 'smoke', 'hands', 'mask']
+const giftItems = ['formula', 'clothes', 'cash', 'mustela', 'toys', 'wipes', 'diapers']
 
 function DressCode() {
   return (
-    <Panel id="dress-code" variant="step" decoration={[...frameArt.step, ['butterfly', 'upper-right'], ['butterfly', 'lower-left']]}>
-      <Heading id="dress-code">Dress Code</Heading>
-      <ScrollReveal>
-        <p className="section-copy">As we celebrate our little one’s special day, we’d love for you to dress in these lovely shades.</p>
-      </ScrollReveal>
-      <ScrollReveal delay={0.05}>
-        <h3>For the Godparents</h3>
-        <div className="godparent-attire">
-          <div className="attire-art">
-            <Art name="dress" alt="Cream dress" />
-            <Art name="menswear" alt="Cream and beige menswear" />
-          </div>
-          <Palette colors={godparentColors} />
-        </div>
-      </ScrollReveal>
-      <div className="heart-divider" aria-hidden="true">♡</div>
-      <ScrollReveal delay={0.08}>
-        <h3>For Guests</h3>
-        <Palette colors={guestColors} />
-      </ScrollReveal>
+    <Panel page={7}>
+      <Heading page={7} />
+      <DesignText page={7} item="intro" className="design-intro" />
+      {dressLabels.map((item, index) => <DesignText page={7} item={item} className="attire-label" key={item} delay={(index % 3) * .04} />)}
     </Panel>
   )
 }
 
 function HealthProtocol() {
   return (
-    <Panel id="health-protocol">
-      <Heading id="health-protocol">Health Protocol</Heading>
-      <ScrollReveal>
-        <p className="section-copy">Tiny hands, tiny feet, and a little one so sweet! Help us keep our precious blessing safe with these gentle reminders.</p>
-      </ScrollReveal>
-      <ul className="health-grid">
-        {healthReminders.map(([art, title, description], index) => (
-          <li key={art}>
-            <ScrollReveal delay={(index % 2) * 0.06}>
-              <Art name={art} />
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </ScrollReveal>
-          </li>
-        ))}
-      </ul>
-      <ScrollReveal>
-        <p className="section-copy">Your love and understanding mean the world to us. Thank you for keeping our little one safe! ♡</p>
-      </ScrollReveal>
+    <Panel page={8}>
+      <Heading page={8} />
+      <DesignText page={8} item="intro" className="design-intro" />
+      {careItems.map((item, index) => <DesignText page={8} item={item} className="health-copy" key={item} delay={(index % 2) * .06} />)}
+      <DesignText page={8} item="closing" className="design-intro" />
     </Panel>
   )
 }
 
 function GiftGuide() {
   return (
-    <Panel id="gift-guide" variant="wave" decoration={[[ 'gift-bow', 'top-center' ]]}>
-      <ScrollReveal><Art name="gifts" className="gift-heading-art" /></ScrollReveal>
-      <Heading id="gift-guide">Gift Guide</Heading>
-      <ScrollReveal>
-        <p className="section-copy">Your presence is the sweetest gift of all! But if you wish to bring a little something, here are a few thoughtful ideas for our baby girl.</p>
-      </ScrollReveal>
-      <ul className="gift-grid">
-        {gifts.map(([art, title, detail], index) => (
-          <li key={art}>
-            <ScrollReveal delay={(index % 4) * 0.05}>
-              <Art name={art} />
-              <p>{title}{detail && <small>{detail}</small>}</p>
-            </ScrollReveal>
-          </li>
-        ))}
-      </ul>
-      <ScrollReveal>
-        <p className="section-copy">Every little gift is appreciated, but your love and prayers mean the most!</p>
-      </ScrollReveal>
+    <Panel page={9}>
+      <Heading page={9} />
+      <DesignText page={9} item="intro" className="design-intro" />
+      {giftItems.map((item, index) => <DesignText page={9} item={item} className="gift-label" key={item} delay={(index % 4) * .035} />)}
+      <DesignText page={9} item="closing" className="design-intro" />
     </Panel>
   )
 }
 
 function EventCountdown() {
   return (
-    <Panel id="countdown">
-      <Heading id="countdown">Countdown</Heading>
-      <ScrollReveal>
-        <p className="section-copy">Counting down to our baby girl’s baptism</p>
-        <Countdown />
-      </ScrollReveal>
-      <ScrollReveal delay={0.06}>
-        <p className="section-copy">A precious little soul, a beautiful journey of faith, and a lifetime of blessings.</p>
-      </ScrollReveal>
-      <ScrollReveal delay={0.12}>
-        <Art name="portrait-clock" alt="Portrait of Akira Elise surrounded by pink roses" className="countdown-portrait" />
-        <p className="section-copy">We can’t wait to celebrate with you!</p>
-      </ScrollReveal>
+    <Panel page={10}>
+      <Heading page={10} />
+      <DesignText page={10} item="intro" className="design-intro" />
+      <ScrollReveal className="countdown-position" delay={.07}><Countdown /></ScrollReveal>
+      <DesignText page={10} item="blessing" className="design-intro" />
+      <DesignText page={10} item="closing" className="design-intro" />
     </Panel>
   )
 }
 
 function InvitationRsvp() {
   return (
-    <Panel id="rsvp" variant="step">
-      <Heading id="rsvp" green>RSVP</Heading>
-      <ScrollReveal>
-        <p className="section-copy">Little blessings are even sweeter when shared with loved ones. We’d be honored to have you join us for this special celebration.</p>
-      </ScrollReveal>
-      <ScrollReveal delay={0.07}><Rsvp /></ScrollReveal>
-      <ScrollReveal delay={0.08}>
-        <Art name="portrait-rsvp" alt="Akira Elise in a flower-shaped portrait" className="rsvp-portrait" />
-        <div className="heart-divider" aria-hidden="true">♡</div>
-      </ScrollReveal>
+    <Panel page={11}>
+      <Heading page={11} className="rsvp-heading" />
+      <DesignText page={11} item="intro" className="design-intro" />
+      <ScrollReveal className="rsvp-position" delay={.07}><Rsvp /></ScrollReveal>
     </Panel>
   )
 }
 
-const sectionIds = ['dedication', 'verse', 'location', 'ninangs', 'ninongs', 'dress-code', 'health-protocol', 'gift-guide', 'countdown', 'rsvp']
-
 function Invitation() {
-  const reduced = useReducedMotion()
-  const [phase, setPhase] = useState(() => sectionIds.includes(window.location.hash.slice(1)) ? 'open' : 'closed')
-
-  useEffect(() => {
-    const hash = window.location.hash.slice(1)
-    if (sectionIds.includes(hash)) document.getElementById(hash)?.scrollIntoView()
-  }, [])
-
-  const openingRequested = useRef(false)
-
-  function scrollToInvitation() {
-    document.getElementById('dedication-title')?.focus({ preventScroll: true })
-    document.getElementById('dedication')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' })
-  }
+  const [phase, setPhase] = useState(() => sections.includes(window.location.hash.slice(1)) ? 'open' : 'closed')
+  const openedFromCover = useRef(false)
 
   useLayoutEffect(() => {
-    if (phase === 'open' && openingRequested.current) {
-      openingRequested.current = false
-      scrollToInvitation()
-    }
-  }, [phase, reduced])
-
-  function goToInvitation() {
-    if (phase === 'open') {
-      scrollToInvitation()
+    if (phase !== 'open') return
+    if (openedFromCover.current) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      document.getElementById('dedication-title')?.focus({ preventScroll: true })
       return
     }
-    openingRequested.current = true
-    setPhase('open')
-  }
+
+    const hash = window.location.hash.slice(1)
+    if (sections.includes(hash)) document.getElementById(hash)?.scrollIntoView()
+  }, [phase])
 
   return (
     <main className="invitation">
-      <Envelope phase={phase} onOpen={() => setPhase('opening')} onOpened={goToInvitation} />
-      {phase === 'open' && (
+      {phase !== 'open' ? (
+        <Envelope
+          opening={phase === 'opening'}
+          onOpen={() => setPhase('opening')}
+          onOpened={() => {
+            openedFromCover.current = true
+            setPhase('open')
+          }}
+        />
+      ) : (
         <>
           <Dedication />
           <Verse />
           <Location />
-          <Sponsors
-            id="ninangs" title="Ninangs" names={ninangs} variant="wave"
-            decoration={[
-              ['yellow-bloom', 'upper-left'], ['yellow-bloom', 'upper-right'],
-              ['blue-bloom', 'lower-left'], ['blue-bloom', 'lower-right'], ['wildflower-bunch', 'bottom-center'],
-            ]}
-          />
-          <Sponsors
-            id="ninongs" title="Ninongs" names={ninongs} variant="arch"
-            decoration={[...frameArt.arch, ['orange-sprig', 'lower-left'], ['yellow-bloom', 'upper-right']]}
-          />
+          <Sponsors page={5} names={ninangs} />
+          <Sponsors page={6} names={ninongs} />
           <DressCode />
           <HealthProtocol />
           <GiftGuide />

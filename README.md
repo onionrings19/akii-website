@@ -1,6 +1,6 @@
 # Akii’s invitation
 
-The dedication invitation for Akira Elise. It uses the same core stack as the Mars wedding project: React 19, Vite 7, Tailwind CSS 4, and Motion 12. The artwork in `public/art` comes from the Canva invitation export.
+The dedication invitation for Akira Elise. It uses the same core stack as the Mars wedding project: React 19, Vite 7, Tailwind CSS 4, and Motion 12. The high-resolution artwork in `public/layout` comes from the Canva invitation export. Artwork and editable text are positioned by the layouts in `src/art-layout.json` and `src/text-layout.json`.
 
 ## Development
 

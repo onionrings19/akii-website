@@ -46,7 +46,6 @@ export default function Rsvp() {
 
   return (
     <>
-      <p className="rsvp-deadline">Please RSVP by <time dateTime={rsvpDeadline}>December 7, 2026</time>.</p>
       <form className="rsvp-form" onSubmit={submit}>
         <fieldset disabled={status === 'sending' || status === 'saved'}>
           <legend>Will you be joining us?</legend>
@@ -75,6 +74,7 @@ export default function Rsvp() {
           {status === 'error' && 'We couldn’t send your RSVP. Please try again.'}
         </p>
       </form>
+      <p className="rsvp-deadline">Please RSVP by <time dateTime={rsvpDeadline}>December 7, 2026</time>.</p>
     </>
   )
 }
