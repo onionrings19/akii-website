@@ -13,13 +13,13 @@ const imageNames = {
   'p11-portrait': 'Akira Elise in a flower-shaped portrait',
 }
 
-export function ArtLayer({ layer, eager = false }) {
+export function ArtLayer({ layer, eager = false, clipPath }) {
   const [name, left, top, width, height] = layer
   const y = percent(top / 100 * canvasHeight)
   return (
     <img
       className={name.startsWith('p7-butterfly-') ? `art-image dress-butterfly ${name}` : 'art-image'}
-      style={{ left: `${left}%`, top: y, width: `${width}%`, height: percent(height / 100 * canvasHeight) }}
+      style={{ left: `${left}%`, top: y, width: `${width}%`, height: percent(height / 100 * canvasHeight), clipPath }}
       src={`/layout/${name}.webp`}
       alt={imageNames[name] || ''}
       loading={eager ? 'eager' : 'lazy'}
@@ -31,6 +31,26 @@ export function ArtLayer({ layer, eager = false }) {
 
 export function artFor(page) {
   return art[page]
+}
+
+// The heading bouquets share sprites with the surrounding flowers.
+const headingBouquets = {
+  'p4-flowers': [36, 0, 65, 20],
+  'p6-flowers': [35, 0, 64, 21],
+  'p7-flowers-top': [0, 0, 42, 100],
+  'p8-flowers': [33, 0, 64, 20],
+  'p10-flowers': [36, 0, 66, 20],
+  'p11-flowers-top': [30, 0, 65, 42],
+}
+
+function headingClips(bounds) {
+  if (!bounds) return {}
+  const [left, top, right, bottom] = bounds.map(coordinate => `${coordinate}%`)
+  const bouquet = `${left} ${top}, ${right} ${top}, ${right} ${bottom}, ${left} ${bottom}, ${left} ${top}`
+  return {
+    still: `polygon(${bouquet})`,
+    animated: `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${bouquet}, 0 0)`,
+  }
 }
 
 // These artwork files contain multiple motifs separated by transparent rows.
@@ -60,7 +80,8 @@ export function DesignArtwork({ page }) {
     const offset = page === 11 && (name.endsWith('-bottom') || name.endsWith('-portrait'))
     const side = name.includes('flowers') ? (index % 2 ? 'left' : 'right') : undefined
     const cuts = bandCuts[name] ?? [0, 1]
-    return cuts.slice(0, -1).map((start, band) => {
+    const clips = headingClips(headingBouquets[name])
+    const animatedLayers = cuts.slice(0, -1).map((start, band) => {
       const y = percent((top + height * start) / 100 * canvasHeight)
       const bandHeight = height * (cuts[band + 1] - start)
       return (
@@ -77,7 +98,7 @@ export function DesignArtwork({ page }) {
           delay={(index % 3) * .05}
         >
           <div className={`art-band ${cuts.length === 2 ? 'art-band--unclipped' : ''} ${artMotion(name)}`}>
-            <ArtLayer layer={[name, 0, -height * start, 100, height]} eager={page === 2} />
+            <ArtLayer layer={[name, 0, -height * start, 100, height]} eager={page === 2} clipPath={clips.animated} />
             {name === 'p10-portrait' && (
               <div className="portrait-frame">
                 <ArtLayer layer={['p10-portrait-frame', 0, 0, 100, height]} />
@@ -87,6 +108,8 @@ export function DesignArtwork({ page }) {
         </ScrollReveal>
       )
     })
+    if (clips.still) animatedLayers.push(<ArtLayer key={`${name}-heading`} layer={layer} clipPath={clips.still} />)
+    return animatedLayers
   })
 }
 

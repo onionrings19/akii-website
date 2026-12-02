@@ -3,7 +3,7 @@ import { ArtLayer, artFor } from './DesignLayers.jsx'
 import FallingPetals from './FallingPetals.jsx'
 
 const ease = [0.2, 0.75, 0.25, 1]
-const openingDuration = 5
+const openingDuration = 2
 const [paper, back, cards, front, butterflies] = artFor(1)
 
 export default function Envelope({ opening, onOpen, onOpened, onActivate }) {
