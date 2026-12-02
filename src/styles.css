@@ -32,7 +32,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
 }
 
 .paper-spacing {
-  height: clamp(16px, 4.6cqw, 28px);
+  height: clamp(32px, 7cqw, 44px);
   background: white;
 }
 .striped-section > .paper-spacing {
@@ -93,7 +93,12 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
 .dedication-name:focus { outline: none; }
 .dedication-venue { line-height: 1.02; }
 .dedication-venue span { font-weight: 500; }
-#dedication { background-color: #fbecee; }
+#dedication {
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
+  background: #fbecee url("/layout/p1-paper.webp") center / 100% auto repeat-y;
+}
 .verse-copy { line-height: 1.15; }
 .verse-copy cite { font-style: normal; }
 
@@ -113,6 +118,20 @@ address.design-text { font-style: normal; line-height: 1.15; }
 .sponsor-list li { line-height: 4.18cqw; }
 #ninongs .sponsor-list li { line-height: 4.63cqw; }
 .attire-label { line-height: 1.06; }
+@media (prefers-reduced-motion: no-preference) {
+  .dress-butterfly {
+    animation: dress-butterfly-flutter 3.4s ease-in-out infinite paused;
+  }
+  .p7-butterfly-upper { --wing-axis: 27deg; }
+  .p7-butterfly-lower { --wing-axis: -17deg; animation-delay: -1.2s; }
+  [data-in-view="true"] .dress-butterfly { animation-play-state: running; }
+}
+@keyframes dress-butterfly-flutter {
+  0%, 14%, 30%, 100% { transform: none; }
+  7%, 23% {
+    transform: rotate(var(--wing-axis)) rotateY(46deg) rotate(calc(-1 * var(--wing-axis)));
+  }
+}
 .health-copy, .health-copy .design-run { line-height: 1.02; }
 .health-copy .design-run { display: block; white-space: normal; }
 .health-copy .design-run + .design-run { margin-top: .16em; }
