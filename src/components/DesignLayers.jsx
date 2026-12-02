@@ -35,6 +35,12 @@ export function artFor(page) {
 
 // These artwork files contain multiple motifs separated by transparent rows.
 // Give each band its own observer so the lower motifs reveal as guests reach them.
+function artMotion(name) {
+  if (name.includes('flowers') || name === 'p2-roses' || name === 'p2-wreath') return 'flower-sway'
+  if (name === 'p9-gift-stack') return 'gift-wiggle'
+  return ''
+}
+
 const bandCuts = {
   'p3-flowers': [0, .25, .6, 1],
   'p4-flowers': [0, .5, 1],
@@ -70,8 +76,13 @@ export function DesignArtwork({ page }) {
           side={side}
           delay={(index % 3) * .05}
         >
-          <div className="art-band">
+          <div className={`art-band ${cuts.length === 2 ? 'art-band--unclipped' : ''} ${artMotion(name)}`}>
             <ArtLayer layer={[name, 0, -height * start, 100, height]} eager={page === 2} />
+            {name === 'p10-portrait' && (
+              <div className="portrait-frame">
+                <ArtLayer layer={['p10-portrait-frame', 0, 0, 100, height]} />
+              </div>
+            )}
           </div>
         </ScrollReveal>
       )
