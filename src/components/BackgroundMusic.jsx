@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-const tracks = import.meta.glob('../assets/background-music.mp3', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-})
-const track = tracks['../assets/background-music.mp3']
+import track from '../assets/background-music.mp3?url'
 
 export function useBackgroundMusic() {
   const audioRef = useRef(null)
@@ -17,7 +12,9 @@ export function useBackgroundMusic() {
     const audio = audioRef.current
     if (!audio) return
     if (enabled.current && !suspended.current && document.visibilityState === 'visible') {
-      audio.play().catch(() => setPlaying(false))
+      audio.play().catch(error => {
+        if (error.name !== 'AbortError') setPlaying(false)
+      })
     } else {
       audio.pause()
     }
@@ -63,7 +60,7 @@ export function useBackgroundMusic() {
 
   return {
     start,
-    player: track && (
+    player: (
       <audio
         ref={audioRef}
         src={track}
@@ -74,7 +71,7 @@ export function useBackgroundMusic() {
         onError={() => setPlaying(false)}
       />
     ),
-    control: track && (
+    control: (
       <button type="button" className="music-control" onClick={toggle} aria-label={playing ? 'Pause background music' : 'Play background music'}>
         <span aria-hidden="true">{playing ? 'Ⅱ' : '♫'}</span>
       </button>
