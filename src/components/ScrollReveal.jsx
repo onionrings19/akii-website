@@ -1,12 +1,12 @@
-import { useRef, useState } from 'react'
-import { m, useInView, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
+import { m, useReducedMotion } from 'motion/react'
+import useVisibleRatio from './useVisibleRatio.js'
 
 const ease = [0.22, 0.65, 0.25, 1]
 const shown = { opacity: 1, x: 0, y: 0 }
 
 export default function ScrollReveal({ children, style, side, delay = 0, animate = true, active = true, className = '' }) {
-  const anchor = useRef(null)
-  const visible = useInView(anchor, { amount: 0.3, margin: '-16px 0px -24px 0px' })
+  const [anchor, visible] = useVisibleRatio(0.3, '-16px 0px -24px 0px')
   const [focused, setFocused] = useState(false)
   const reduced = useReducedMotion()
   const hidden = {

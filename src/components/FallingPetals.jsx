@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { useInView } from 'motion/react'
+import useVisibleRatio from './useVisibleRatio.js'
 
 const petals = [
   [8, 14, 7.3, -4.6, 8, -16, 143],
@@ -17,8 +16,7 @@ const petals = [
 ]
 
 export default function FallingPetals({ variant }) {
-  const area = useRef(null)
-  const visible = useInView(area, { amount: 0.18, margin: '-12px 0px -20px 0px' })
+  const [area, visible] = useVisibleRatio(0.18, '-12px 0px -20px 0px')
 
   return (
     <span ref={area} data-visible={visible} className={`falling-petals petals-${variant}`} aria-hidden="true">
