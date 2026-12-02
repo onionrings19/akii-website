@@ -3,6 +3,7 @@ import { ArtLayer, artFor } from './DesignLayers.jsx'
 import FallingPetals from './FallingPetals.jsx'
 
 const ease = [0.2, 0.75, 0.25, 1]
+const openingDuration = 5
 const [paper, back, cards, front, butterflies] = artFor(1)
 
 export default function Envelope({ opening, onOpen, onOpened, onActivate }) {
@@ -14,7 +15,7 @@ export default function Envelope({ opening, onOpen, onOpened, onActivate }) {
       aria-label="Invitation cover"
       initial={false}
       animate={opening ? { opacity: [1, 1, 1, 0] } : { opacity: 1 }}
-      transition={reduced ? { duration: 0 } : { duration: .94, times: [0, .42, .67, 1], ease }}
+      transition={reduced ? { duration: 0 } : { duration: openingDuration, times: [0, .42, .67, 1], ease }}
       onAnimationComplete={() => { if (opening) onOpened() }}
     >
       <button
@@ -34,14 +35,14 @@ export default function Envelope({ opening, onOpen, onOpened, onActivate }) {
         <m.span
           className="cover-art-slot"
           animate={opening ? { y: ['0cqw', '-11cqw', '-20cqw'] } : { y: '0cqw' }}
-          transition={{ duration: .74, ease }}
+          transition={{ duration: openingDuration * .79, ease }}
         >
           <ArtLayer layer={cards} eager />
         </m.span>
         <m.span
           className="cover-art-slot"
           animate={opening ? { y: '8cqw', opacity: 0 } : { y: '0cqw', opacity: 1 }}
-          transition={{ duration: .58, ease }}
+          transition={{ duration: openingDuration * .62, ease }}
         >
           <ArtLayer layer={front} eager />
         </m.span>

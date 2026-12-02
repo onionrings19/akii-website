@@ -1,38 +1,15 @@
 import { useRef, useState } from 'react'
 import { rsvpDeadline } from '../invitation.js'
 
-const receipt = 'akii_rsvp_submitted=1'
-const codeKey = 'akii-rsvp-code'
-
-function hasReceipt() {
-  return document.cookie.split(';').some(cookie => cookie.trim() === receipt)
-}
-
-function getResponseCode() {
-  const newCode = window.crypto.randomUUID()
-  try {
-    const savedCode = window.localStorage.getItem(codeKey)
-    if (savedCode) return savedCode
-    window.localStorage.setItem(codeKey, newCode)
-  } catch {
-    // Keep the code in memory if browser storage is unavailable.
-  }
-  return newCode
-}
-
 export default function Rsvp() {
   const responseCode = useRef('')
   const submitting = useRef(false)
-  const [status, setStatus] = useState(() => hasReceipt() ? 'saved' : 'idle')
+  const [status, setStatus] = useState('idle')
   const [attending, setAttending] = useState('')
 
   async function submit(event) {
     event.preventDefault()
     if (submitting.current || status === 'saved' || status === 'duplicate') return
-    if (hasReceipt()) {
-      setStatus('saved')
-      return
-    }
 
     const fields = new FormData(event.currentTarget)
     const name = String(fields.get('name')).trim()
@@ -45,7 +22,7 @@ export default function Rsvp() {
     submitting.current = true
     setStatus('sending')
     try {
-      responseCode.current ||= getResponseCode()
+      responseCode.current ||= window.crypto.randomUUID()
       const response = await fetch('/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

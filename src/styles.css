@@ -120,15 +120,21 @@ address.design-text { font-style: normal; line-height: 1.15; }
 .attire-label { line-height: 1.06; }
 @media (prefers-reduced-motion: no-preference) {
   .dress-butterfly {
-    animation: dress-butterfly-flutter 3.4s ease-in-out infinite paused;
+    animation: dress-butterfly-flutter 1.42s ease-in-out infinite paused;
   }
   .p7-butterfly-upper { --wing-axis: 27deg; }
-  .p7-butterfly-lower { --wing-axis: -17deg; animation-delay: -1.2s; }
-  [data-in-view="true"] .dress-butterfly { animation-play-state: running; }
+  .p7-butterfly-lower { --wing-axis: -17deg; animation-delay: -.7s; }
+  .flower-sway { animation: flower-sway 5.8s ease-in-out infinite paused; }
+  .page-art:nth-child(even) .flower-sway { animation-delay: -2.9s; }
+  .gift-wiggle { animation: gift-wiggle 2.8s ease-in-out infinite paused; }
+  .portrait-frame { animation: portrait-turn 22s linear infinite paused; }
+  [data-in-view="true"] :is(.dress-butterfly, .flower-sway, .gift-wiggle, .portrait-frame) {
+    animation-play-state: running;
+  }
 }
 @keyframes dress-butterfly-flutter {
-  0%, 14%, 30%, 100% { transform: none; }
-  7%, 23% {
+  0%, 14%, 29.5%, 100% { transform: none; }
+  7%, 22% {
     transform: rotate(var(--wing-axis)) rotateY(46deg) rotate(calc(-1 * var(--wing-axis)));
   }
 }
@@ -242,6 +248,19 @@ address.design-text { font-style: normal; line-height: 1.15; }
 }
 .event-day { color: var(--rose); font-size: max(.96rem, 4.3cqw); }
 
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(-1.1deg); }
+  50% { transform: rotate(1.1deg); }
+}
+@keyframes gift-wiggle {
+  0%, 42%, 100% { transform: none; }
+  8%, 26% { transform: rotate(-6deg); }
+  17%, 34% { transform: rotate(6deg); }
+}
+@keyframes portrait-turn {
+  to { transform: rotate(1turn); }
+}
+
 #rsvp .design-page:has(.rsvp-contact) { --extra-height: 13.5rem; }
 .rsvp-paper {
   position: absolute;
@@ -330,6 +349,9 @@ address.design-text { font-style: normal; line-height: 1.15; }
 }
 
 .art-band { position: relative; width: 100%; height: 100%; overflow: clip; }
+.art-band--unclipped { overflow: visible; }
+.flower-sway, .gift-wiggle { transform-origin: center 90%; }
+.portrait-frame { position: absolute; inset: 0; transform-origin: 50.4% 50.7%; pointer-events: none; }
 
 .music-control {
   position: fixed;
