@@ -1,0 +1,80 @@
+import { useRef, useState } from 'react'
+import { rsvpDeadline } from '../invitation.js'
+
+export default function Rsvp() {
+  const responseCode = useRef('')
+  const submitting = useRef(false)
+  const [status, setStatus] = useState('idle')
+  const [attending, setAttending] = useState('')
+
+  async function submit(event) {
+    event.preventDefault()
+    if (submitting.current) return
+
+    const fields = new FormData(event.currentTarget)
+    const name = String(fields.get('name')).trim()
+    const contact = String(fields.get('contact')).trim()
+    if (!name || !contact) {
+      setStatus('invalid')
+      return
+    }
+
+    submitting.current = true
+    setStatus('sending')
+    try {
+      responseCode.current ||= window.crypto.randomUUID()
+      const response = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: responseCode.current, name, attending, contact }),
+        signal: AbortSignal.timeout(20000),
+      })
+
+      if (response.status === 503 || response.status === 404) {
+        setStatus('unavailable')
+      } else if (response.ok && (await response.json()).ok === true) {
+        setStatus('saved')
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    } finally {
+      submitting.current = false
+    }
+  }
+
+  return (
+    <>
+      <p className="rsvp-deadline">Please RSVP by <time dateTime={rsvpDeadline}>December 7, 2026</time>.</p>
+      <form className="rsvp-form" onSubmit={submit}>
+        <fieldset disabled={status === 'sending' || status === 'saved'}>
+          <legend>Will you be joining us?</legend>
+          <label className={`rsvp-choice ${attending === 'yes' ? 'selected' : ''}`}>
+            <input type="radio" name="attending" value="yes" required checked={attending === 'yes'} onChange={() => setAttending('yes')} />
+            Accepts with Pleasure
+          </label>
+          <label className={`rsvp-choice ${attending === 'no' ? 'selected' : ''}`}>
+            <input type="radio" name="attending" value="no" required checked={attending === 'no'} onChange={() => setAttending('no')} />
+            Declining with Regret
+          </label>
+          {attending && (
+            <div className="rsvp-contact">
+              <label>Full name<input name="name" autoComplete="name" maxLength={120} required /></label>
+              <label>Phone or email<input name="contact" maxLength={160} required /></label>
+              <button type="submit" className="action">
+                {status === 'sending' ? 'Sending…' : status === 'saved' ? 'RSVP sent' : 'Send RSVP'}
+              </button>
+            </div>
+          )}
+        </fieldset>
+        <p className="rsvp-status" role="status">
+          {status === 'saved' && 'Thank you! Your RSVP has been received.'}
+          {status === 'unavailable' && 'Online RSVPs are currently unavailable. Please reply directly to your host.'}
+          {status === 'invalid' && 'Please enter your name and contact details.'}
+          {status === 'error' && 'We couldn’t send your RSVP. Please try again.'}
+        </p>
+      </form>
+    </>
+  )
+}
