@@ -33,27 +33,50 @@ export function artFor(page) {
   return art[page]
 }
 
+// These artwork files contain multiple motifs separated by transparent rows.
+// Give each band its own observer so the lower motifs reveal as guests reach them.
+const bandCuts = {
+  'p3-flowers': [0, .25, .6, 1],
+  'p4-flowers': [0, .5, 1],
+  'p5-flowers': [0, .3, .6, 1],
+  'p6-flowers': [0, .25, .55, 1],
+  'p7-flowers': [0, .3, .6, .85, 1],
+  'p8-flowers': [0, .5, 1],
+  'p10-flowers': [0, .5, 1],
+  'p11-flowers-top': [0, .45, 1],
+  'p11-flowers-bottom': [0, .4, .7, 1],
+}
+
 export function DesignArtwork({ page }) {
-  return artFor(page).map((layer, index) => {
-    const name = layer[0]
+  return artFor(page).flatMap((layer, index) => {
+    const [name, left, top, width, height] = layer
     if (name.endsWith('-paper')) return <ArtLayer key={name} layer={layer} eager={page === 2} />
 
-    const [, left, top, width, height] = layer
     const offset = page === 11 && (name.endsWith('-bottom') || name.endsWith('-portrait'))
-    const y = percent(top / 100 * canvasHeight)
     const side = name.includes('flowers') ? (index % 2 ? 'left' : 'right') : undefined
-    // Use the artwork bounds as the observer so reveals line up with its place on the page.
-    return (
-      <ScrollReveal
-        key={name}
-        className="page-art"
-        style={{ left: `${left}%`, top: offset ? `calc(${y} + var(--extra-height))` : y, width: `${width}%`, height: percent(height / 100 * canvasHeight) }}
-        side={side}
-        delay={(index % 3) * .05}
-      >
-        <ArtLayer layer={[name, 0, 0, 100, height]} eager={page === 2} />
-      </ScrollReveal>
-    )
+    const cuts = bandCuts[name] ?? [0, 1]
+    return cuts.slice(0, -1).map((start, band) => {
+      const y = percent((top + height * start) / 100 * canvasHeight)
+      const bandHeight = height * (cuts[band + 1] - start)
+      return (
+        <ScrollReveal
+          key={`${name}-${band}`}
+          className="page-art"
+          style={{
+            left: `${left}%`,
+            top: offset ? `calc(${y} + var(--extra-height))` : y,
+            width: `${width}%`,
+            height: percent(bandHeight / 100 * canvasHeight),
+          }}
+          side={side}
+          delay={(index % 3) * .05}
+        >
+          <div className="art-band">
+            <ArtLayer layer={[name, 0, -height * start, 100, height]} eager={page === 2} />
+          </div>
+        </ScrollReveal>
+      )
+    })
   })
 }
 

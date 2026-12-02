@@ -31,6 +31,17 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   text-align: center;
 }
 
+.paper-spacing {
+  height: clamp(16px, 4.6cqw, 28px);
+  background: white;
+}
+.striped-section > .paper-spacing {
+  background: #fbebec url("/layout/p1-paper.webp") center top / 100% auto no-repeat;
+}
+#rsvp > .paper-spacing {
+  background-image: url("/layout/p11-paper-top.webp");
+}
+
 .design-page {
   --extra-height: 0px;
   position: relative;
@@ -160,12 +171,14 @@ address.design-text { font-style: normal; line-height: 1.15; }
   top: -5%;
   width: var(--petal-size);
   animation: fall var(--duration) linear var(--delay) infinite;
+  animation-play-state: paused;
   will-change: transform, opacity;
 }
 .petal img {
   width: 100%;
-  animation: petal-tumble calc(var(--duration) * .65) ease-in-out var(--delay) infinite alternate;
+  animation: petal-tumble calc(var(--duration) * .65) ease-in-out var(--delay) infinite alternate paused;
 }
+.falling-petals[data-visible="true"] :is(.petal, img) { animation-play-state: running; }
 @keyframes fall {
   0% { transform: translate3d(0, 0, 0); opacity: 0; }
   12% { opacity: .86; }
@@ -210,7 +223,7 @@ address.design-text { font-style: normal; line-height: 1.15; }
 }
 .event-day { color: var(--rose); font-size: max(.96rem, 4.3cqw); }
 
-#rsvp:has(.rsvp-contact) { --extra-height: 13.5rem; }
+#rsvp .design-page:has(.rsvp-contact) { --extra-height: 13.5rem; }
 .rsvp-paper {
   position: absolute;
   inset: 0;
@@ -295,4 +308,24 @@ address.design-text { font-style: normal; line-height: 1.15; }
   .sponsor-list { letter-spacing: .065em; }
   .gift-label { letter-spacing: 0; }
   .rsvp-position { inset-inline: 19%; }
+}
+
+.art-band { position: relative; width: 100%; height: 100%; overflow: clip; }
+
+.music-control {
+  position: fixed;
+  z-index: 10;
+  right: max(12px, calc((100vw - 34rem) / 2 + 12px));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #dca7b5;
+  border-radius: 50%;
+  background: #fff4f7;
+  color: var(--focus);
+  box-shadow: 0 2px 9px #745b3926;
+  cursor: pointer;
+  font: 700 1.25rem/1 var(--font-serif);
 }

@@ -5,7 +5,7 @@ import FallingPetals from './FallingPetals.jsx'
 const ease = [0.2, 0.75, 0.25, 1]
 const [paper, back, cards, front, butterflies] = artFor(1)
 
-export default function Envelope({ opening, onOpen, onOpened }) {
+export default function Envelope({ opening, onOpen, onOpened, onActivate }) {
   const reduced = useReducedMotion()
 
   return (
@@ -21,7 +21,11 @@ export default function Envelope({ opening, onOpen, onOpened }) {
         className="envelope-button"
         type="button"
         disabled={opening}
-        onClick={reduced ? onOpened : onOpen}
+        onClick={() => {
+          onActivate()
+          if (reduced) onOpened()
+          else onOpen()
+        }}
         aria-label="Open Akira Elise’s invitation"
       >
         <ArtLayer layer={paper} eager />

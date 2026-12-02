@@ -3,6 +3,7 @@ import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import Envelope from './components/Envelope.jsx'
 import Countdown from './components/Countdown.jsx'
 import FallingPetals from './components/FallingPetals.jsx'
+import { useBackgroundMusic } from './components/BackgroundMusic.jsx'
 import Rsvp from './components/Rsvp.jsx'
 import ScrollReveal from './components/ScrollReveal.jsx'
 import { DesignArtwork, DesignText } from './components/DesignLayers.jsx'
@@ -10,13 +11,23 @@ import { eventDate, venueQuery, ninangs, ninongs } from './invitation.js'
 
 const sections = ['dedication', 'verse', 'location', 'ninangs', 'ninongs', 'dress-code', 'health-protocol', 'gift-guide', 'countdown', 'rsvp']
 
+const stripedPages = new Set([2, 3, 5, 7, 9, 11])
+
+function changesPaper(from, to) {
+  return from >= 2 && to <= 11 && stripedPages.has(from) !== stripedPages.has(to)
+}
+
 function Panel({ page, children }) {
   const id = sections[page - 2]
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="design-page">
-      {page === 11 && <div className="rsvp-paper" aria-hidden="true"><div /><div /><div /></div>}
-      <DesignArtwork page={page} />
-      {children}
+    <section id={id} aria-labelledby={`${id}-title`} className={stripedPages.has(page) ? 'striped-section' : undefined}>
+      {changesPaper(page - 1, page) && <div className="paper-spacing" aria-hidden="true" />}
+      <div className="design-page">
+        {page === 11 && <div className="rsvp-paper" aria-hidden="true"><div /><div /><div /></div>}
+        <DesignArtwork page={page} />
+        {children}
+      </div>
+      {changesPaper(page, page + 1) && <div className="paper-spacing" aria-hidden="true" />}
     </section>
   )
 }
@@ -143,6 +154,7 @@ function InvitationRsvp() {
 }
 
 function Invitation() {
+  const music = useBackgroundMusic()
   const [phase, setPhase] = useState(() => sections.includes(window.location.hash.slice(1)) ? 'open' : 'closed')
   const openedFromCover = useRef(false)
 
@@ -160,10 +172,13 @@ function Invitation() {
 
   return (
     <main className="invitation">
+      {music.player}
+      {phase === 'open' && music.control}
       {phase !== 'open' ? (
         <Envelope
           opening={phase === 'opening'}
           onOpen={() => setPhase('opening')}
+          onActivate={music.start}
           onOpened={() => {
             openedFromCover.current = true
             setPhase('open')

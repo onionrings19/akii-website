@@ -6,7 +6,7 @@ const shown = { opacity: 1, x: 0, y: 0 }
 
 export default function ScrollReveal({ children, style, side, delay = 0, animate = true, active = true, className = '' }) {
   const anchor = useRef(null)
-  const visible = useInView(anchor, { amount: 'some', margin: '0px 0px -12px 0px' })
+  const visible = useInView(anchor, { amount: 0.3, margin: '-16px 0px -24px 0px' })
   const [focused, setFocused] = useState(false)
   const reduced = useReducedMotion()
   const hidden = {
