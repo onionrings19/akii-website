@@ -39,7 +39,8 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   background: #fbebec url("/layout/p1-paper.webp") center top / 100% auto no-repeat;
 }
 #rsvp > .paper-spacing {
-  background-image: url("/layout/p11-paper-top.webp");
+  background-image: url("/layout/p11-paper-edge.webp");
+  background-size: 100% 100%;
 }
 
 .design-page {
