@@ -42,6 +42,7 @@ function doPost(event) {
     const properties = PropertiesService.getScriptProperties()
     const secret = properties.getProperty('RSVP_SCRIPT_SECRET')
     if (!secret || entry.secret !== secret ||
+        typeof entry.code !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(entry.code) ||
         typeof entry.name !== 'string' || !entry.name.trim() || entry.name.length > 120 ||
         !['yes', 'no'].includes(entry.attending) ||
         typeof entry.contact !== 'string' || !entry.contact.trim() || entry.contact.length > 160 ||
@@ -55,19 +56,26 @@ function doPost(event) {
     const sheet = spreadsheet.getSheetById(RESPONSE_TAB_ID)
     const headers = readHeaders_(sheet)
     const lastRow = sheet.getLastRow()
-    const nameColumn = headers.indexOf('name') + 1
-    const codeColumn = headers.indexOf('code') + 1
+    const nameColumn = headers.indexOf('name')
+    const contactColumn = headers.indexOf('contact')
+    const codeColumn = headers.indexOf('code')
+    const code = entry.code.toLowerCase()
     const name = normalizeName_(entry.name)
-    const match = lastRow > 1
-      ? sheet.getRange(2, nameColumn, lastRow - 1, 1).getDisplayValues()
-          .findIndex(([existingName]) => normalizeName_(existingName) === name)
-      : -1
-    const row = match === -1 ? lastRow + 1 : match + 2
-    const existingCode = match === -1 ? '' : sheet.getRange(row, codeColumn).getDisplayValue()
+    const contact = normalizeContact_(entry.contact)
+    const existing = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, headers.length).getDisplayValues() : []
+
+    if (existing.some(row => row[codeColumn].toLowerCase() === code)) {
+      return reply_(true)
+    }
+    if (existing.some(row => normalizeName_(row[nameColumn]) === name && normalizeContact_(row[contactColumn]) === contact)) {
+      return reply_(false, true)
+    }
+
+    const row = lastRow + 1
     if (row > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 1)
 
     const values = {
-      code: sheetText_(existingCode || Utilities.getUuid()),
+      code,
       name: sheetText_(entry.name.trim()),
       attending: entry.attending,
       contact: sheetText_(entry.contact.trim()),
@@ -99,12 +107,17 @@ function normalizeName_(name) {
   return name.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
+function normalizeContact_(contact) {
+  const value = contact.normalize('NFC').trim().toLowerCase()
+  return /^\+?[\d\s().-]+$/.test(value) ? value.replace(/[^\d]/g, '') : value
+}
+
 function sheetText_(value) {
   // A leading apostrophe keeps user input literal if Sheets would interpret it.
   return /^[=+@'-]/.test(value) ? "'" + value : value
 }
 
-function reply_(ok) {
-  return ContentService.createTextOutput(JSON.stringify({ ok }))
+function reply_(ok, duplicate = false) {
+  return ContentService.createTextOutput(JSON.stringify({ ok, duplicate }))
     .setMimeType(ContentService.MimeType.JSON)
 }

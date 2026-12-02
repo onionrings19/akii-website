@@ -1,8 +1,20 @@
+const receipt = 'akii_rsvp_submitted=1'
+
+function sendReceipt(response, status) {
+  response.setHeader('Set-Cookie', receipt + '; Path=/; Max-Age=31536000; SameSite=Lax; Secure')
+  return response.status(status).json({ ok: status === 200 })
+}
+
 export default async function handler(request, response) {
   response.setHeader('Cache-Control', 'no-store')
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST')
     return response.status(405).json({ ok: false })
+  }
+
+  const cookies = (request.headers?.cookie ?? '').split(';')
+  if (cookies.some(cookie => cookie.trim() === receipt)) {
+    return response.status(409).json({ ok: false })
   }
 
   const { code, name, attending, contact, notes = '' } = request.body ?? {}
@@ -35,8 +47,10 @@ export default async function handler(request, response) {
       }),
       signal: AbortSignal.timeout(15000),
     })
-    if (result.ok && (await result.json()).ok === true) {
-      return response.status(200).json({ ok: true })
+    if (result.ok) {
+      const outcome = await result.json()
+      if (outcome.ok === true) return sendReceipt(response, 200)
+      if (outcome.duplicate === true) return sendReceipt(response, 409)
     }
   } catch {
     // Guests can retry with the same response code if Google is unreachable.

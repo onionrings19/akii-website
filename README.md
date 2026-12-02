@@ -14,3 +14,5 @@ Use Node 22 or later. Run `npm ci`, then `npm run dev` for local development or 
 4. In the Akii Vercel project, add `RSVP_SCRIPT_URL` (the deployed web app URL) and `RSVP_SCRIPT_SECRET` (the generated secret) as server-side environment variables. Redeploy and verify both attendance choices with test responses.
 
 Vite’s development server previews the invitation interface. Use `vercel dev` with the RSVP environment variables to test real submissions locally.
+
+When the Apps Script changes, edit the existing web app deployment and select **New version** so the configured URL keeps pointing to the current code. The web app recognizes retries by response code and blocks repeat responses that use the same name and contact details.
