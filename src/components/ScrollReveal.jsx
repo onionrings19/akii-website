@@ -19,6 +19,7 @@ export default function ScrollReveal({ children, style, side, delay = 0, animate
   return (
     <div
       ref={anchor}
+      data-in-view={visible}
       className={className}
       style={style}
       onFocusCapture={() => setFocused(true)}

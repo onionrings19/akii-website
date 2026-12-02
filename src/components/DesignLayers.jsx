@@ -18,7 +18,7 @@ export function ArtLayer({ layer, eager = false }) {
   const y = percent(top / 100 * canvasHeight)
   return (
     <img
-      className="art-image"
+      className={name.startsWith('p7-butterfly-') ? `art-image dress-butterfly ${name}` : 'art-image'}
       style={{ left: `${left}%`, top: y, width: `${width}%`, height: percent(height / 100 * canvasHeight) }}
       src={`/layout/${name}.webp`}
       alt={imageNames[name] || ''}
@@ -40,7 +40,6 @@ const bandCuts = {
   'p4-flowers': [0, .5, 1],
   'p5-flowers': [0, .3, .6, 1],
   'p6-flowers': [0, .25, .55, 1],
-  'p7-flowers': [0, .3, .6, .85, 1],
   'p8-flowers': [0, .5, 1],
   'p10-flowers': [0, .5, 1],
   'p11-flowers-top': [0, .45, 1],
