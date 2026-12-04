@@ -31,23 +31,23 @@ export function ArtLayer({ layer, eager = false, clipPath, fillPage = false }) {
 
 // The artwork coordinates keep the butterflies in open areas on each panel.
 const butterflyPositions = {
-  3: [[19, 31, 6.5], [75, 62, 5.4]],
-  4: [[79, 19, 6.6], [10, 78, 5.6]],
-  5: [[16, 15, 5.7], [72, 81, 6.2]],
-  6: [[77, 14, 6.2], [8, 76, 5.5]],
-  8: [[84, 36, 5.6], [10, 51, 6.1]],
-  9: [[27, 17, 7], [13, 58, 5.4]],
-  10: [[76, 15, 6.6], [11, 53, 5.6]],
-  11: [[82, 42, 5.6], [13, 67, 6.5]],
+  3: [[18, 31], [74, 62]],
+  4: [[79, 19], [8, 78]],
+  5: [[16, 15], [72, 81]],
+  6: [[77, 14], [6, 76]],
+  8: [[84, 36], [7, 53]],
+  9: [[27, 17], [8, 58]],
+  10: [[76, 15], [8, 53]],
+  11: [[82, 42], [8, 67]],
 }
 const butterflyLayers = art[7].filter(([name]) => name.startsWith('p7-butterfly-'))
 
 export function artFor(page) {
   const positions = butterflyPositions[page]
   if (!positions) return art[page]
-  return [...art[page], ...positions.map(([left, top, width], index) => {
-    const [name, , , originalWidth, originalHeight] = butterflyLayers[index]
-    return [name, left, top, width, width * originalHeight / originalWidth]
+  return [...art[page], ...positions.map(([left, top], index) => {
+    const [name, , , width, height] = butterflyLayers[index]
+    return [name, left, top, width, height]
   })]
 }
 
