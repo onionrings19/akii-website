@@ -47,7 +47,7 @@ function Dedication() {
       <DesignText page={2} item="date" caps><time dateTime={eventDate}>December 21, 2026</time></DesignText>
       <DesignText page={2} item="time" caps />
       <DesignText page={2} item="venue" className="dedication-venue" delay={.11}>
-        Fitzgerald Event Venue and<br />Rental<br /><span>Surigao City</span>
+        Fitzgerald Event Venue<br />and Rental<br /><span>Surigao City</span>
       </DesignText>
     </Panel>
   )

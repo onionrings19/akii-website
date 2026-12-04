@@ -100,6 +100,16 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   min-height: 100dvh;
   background: #fbecee url("/layout/p1-paper.webp") center / 100% auto repeat-y;
 }
+@media (max-width: 40rem) and (orientation: portrait) {
+  #dedication .design-page { height: max(140.806cqw, 100dvh); }
+  #dedication .text-position > div {
+    width: calc(100% + 14cqw);
+    margin-inline: -7cqw;
+  }
+  #dedication .design-text { font-size: max(.82rem, calc(var(--size) * 1.2)); }
+  #dedication .dedication-label { font-size: max(1rem, calc(var(--size) * 1.24)); }
+  #dedication .dedication-name { font-size: max(1.85rem, calc(var(--size) * 1.33)); }
+}
 .verse-copy { line-height: 1.15; }
 .verse-copy cite { font-style: normal; }
 
@@ -120,7 +130,7 @@ address.design-text { font-style: normal; line-height: 1.15; }
 #ninongs .sponsor-list li { line-height: 4.63cqw; }
 .attire-label { line-height: 1.06; }
 @media (prefers-reduced-motion: no-preference) {
-  .dress-butterfly {
+  .page-butterfly {
     animation: dress-butterfly-flutter 1.42s ease-in-out infinite paused;
   }
   .p7-butterfly-upper { --wing-axis: 27deg; }
@@ -129,7 +139,7 @@ address.design-text { font-style: normal; line-height: 1.15; }
   .page-art:nth-child(even) .flower-sway { animation-delay: -2.9s; }
   .gift-wiggle { animation: gift-wiggle 2.8s ease-in-out infinite paused; }
   .portrait-frame { animation: portrait-turn 22s linear infinite paused; }
-  [data-in-view="true"] :is(.dress-butterfly, .flower-sway, .gift-wiggle, .portrait-frame) {
+  [data-in-view="true"] :is(.page-butterfly, .flower-sway, .gift-wiggle, .portrait-frame) {
     animation-play-state: running;
   }
 }
