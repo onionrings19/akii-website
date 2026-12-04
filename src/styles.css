@@ -51,6 +51,9 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   height: calc(140.806cqw + var(--extra-height));
   background: #fff;
 }
+.striped-section .design-page {
+  background: #fbebec url("/layout/p1-paper.webp") center top / 100% auto;
+}
 .page-art, .art-image, .text-position {
   position: absolute;
 }
@@ -279,6 +282,10 @@ address.design-text { font-style: normal; line-height: 1.15; }
   to { transform: rotate(1turn); }
 }
 
+#rsvp {
+  padding-bottom: calc(clamp(40px, 12cqw, 68px) + env(safe-area-inset-bottom, 0px));
+  background: #fbebec url("/layout/p11-paper-bottom-edge.webp") center bottom / 100% auto repeat-y;
+}
 #rsvp .design-page:has(.rsvp-contact) { --extra-height: 13.5rem; }
 .rsvp-paper {
   position: absolute;

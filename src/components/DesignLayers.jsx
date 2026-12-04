@@ -13,13 +13,13 @@ const imageNames = {
   'p11-portrait': 'Akira Elise in a flower-shaped portrait',
 }
 
-export function ArtLayer({ layer, eager = false, clipPath, fillPage = false }) {
+export function ArtLayer({ layer, eager = false, clipPath, fillHeight }) {
   const [name, left, top, width, height] = layer
   const y = percent(top / 100 * canvasHeight)
   return (
     <img
       className={name.startsWith('p7-butterfly-') ? `art-image page-butterfly ${name}` : 'art-image'}
-      style={{ left: `${left}%`, top: y, width: `${width}%`, height: fillPage ? '100%' : percent(height / 100 * canvasHeight), clipPath }}
+      style={{ left: `${left}%`, top: y, width: `${width}%`, height: fillHeight ?? percent(height / 100 * canvasHeight), clipPath }}
       src={`/layout/${name}.webp`}
       alt={imageNames[name] || ''}
       loading={eager ? 'eager' : 'lazy'}
@@ -93,7 +93,11 @@ const bandCuts = {
 export function DesignArtwork({ page }) {
   return artFor(page).flatMap((layer, index) => {
     const [name, left, top, width, height] = layer
-    if (name.endsWith('-paper')) return <ArtLayer key={name} layer={layer} eager={page === 2} fillPage={page === 2} />
+    if (name.endsWith('-paper')) {
+      // These exports include a thin white rim at the bottom. Extend them just past the clip.
+      const fillHeight = [7, 9].includes(page) ? '100.25%' : '100%'
+      return <ArtLayer key={name} layer={layer} eager={page === 2} fillHeight={fillHeight} />
+    }
 
     const offset = page === 11 && (name.endsWith('-bottom') || name.endsWith('-portrait'))
     const side = name.includes('flowers') ? (index % 2 ? 'left' : 'right') : undefined
