@@ -13,13 +13,13 @@ const imageNames = {
   'p11-portrait': 'Akira Elise in a flower-shaped portrait',
 }
 
-export function ArtLayer({ layer, eager = false, clipPath }) {
+export function ArtLayer({ layer, eager = false, clipPath, fillPage = false }) {
   const [name, left, top, width, height] = layer
   const y = percent(top / 100 * canvasHeight)
   return (
     <img
-      className={name.startsWith('p7-butterfly-') ? `art-image dress-butterfly ${name}` : 'art-image'}
-      style={{ left: `${left}%`, top: y, width: `${width}%`, height: percent(height / 100 * canvasHeight), clipPath }}
+      className={name.startsWith('p7-butterfly-') ? `art-image page-butterfly ${name}` : 'art-image'}
+      style={{ left: `${left}%`, top: y, width: `${width}%`, height: fillPage ? '100%' : percent(height / 100 * canvasHeight), clipPath }}
       src={`/layout/${name}.webp`}
       alt={imageNames[name] || ''}
       loading={eager ? 'eager' : 'lazy'}
@@ -29,8 +29,26 @@ export function ArtLayer({ layer, eager = false, clipPath }) {
   )
 }
 
+// The artwork coordinates keep the butterflies in open areas on each panel.
+const butterflyPositions = {
+  3: [[19, 31, 6.5], [75, 62, 5.4]],
+  4: [[79, 19, 6.6], [10, 78, 5.6]],
+  5: [[16, 15, 5.7], [72, 81, 6.2]],
+  6: [[77, 14, 6.2], [8, 76, 5.5]],
+  8: [[84, 36, 5.6], [10, 51, 6.1]],
+  9: [[27, 17, 7], [13, 58, 5.4]],
+  10: [[76, 15, 6.6], [11, 53, 5.6]],
+  11: [[82, 42, 5.6], [13, 67, 6.5]],
+}
+const butterflyLayers = art[7].filter(([name]) => name.startsWith('p7-butterfly-'))
+
 export function artFor(page) {
-  return art[page]
+  const positions = butterflyPositions[page]
+  if (!positions) return art[page]
+  return [...art[page], ...positions.map(([left, top, width], index) => {
+    const [name, , , originalWidth, originalHeight] = butterflyLayers[index]
+    return [name, left, top, width, width * originalHeight / originalWidth]
+  })]
 }
 
 // The heading bouquets share sprites with the surrounding flowers.
@@ -75,15 +93,19 @@ const bandCuts = {
 export function DesignArtwork({ page }) {
   return artFor(page).flatMap((layer, index) => {
     const [name, left, top, width, height] = layer
-    if (name.endsWith('-paper')) return <ArtLayer key={name} layer={layer} eager={page === 2} />
+    if (name.endsWith('-paper')) return <ArtLayer key={name} layer={layer} eager={page === 2} fillPage={page === 2} />
 
     const offset = page === 11 && (name.endsWith('-bottom') || name.endsWith('-portrait'))
     const side = name.includes('flowers') ? (index % 2 ? 'left' : 'right') : undefined
     const cuts = bandCuts[name] ?? [0, 1]
     const clips = headingClips(headingBouquets[name])
     const animatedLayers = cuts.slice(0, -1).map((start, band) => {
-      const y = percent((top + height * start) / 100 * canvasHeight)
+      const bandTop = top + height * start
       const bandHeight = height * (cuts[band + 1] - start)
+      const bandHeightCss = percent(bandHeight / 100 * canvasHeight)
+      let y = percent(bandTop / 100 * canvasHeight)
+      if (name === 'p2-wreath') y = `calc(${top + height}% - ${bandHeightCss})`
+      else if (page === 2) y = `${bandTop}%`
       return (
         <ScrollReveal
           key={`${name}-${band}`}
@@ -92,7 +114,7 @@ export function DesignArtwork({ page }) {
             left: `${left}%`,
             top: offset ? `calc(${y} + var(--extra-height))` : y,
             width: `${width}%`,
-            height: percent(bandHeight / 100 * canvasHeight),
+            height: bandHeightCss,
           }}
           side={side}
           delay={(index % 3) * .05}
@@ -131,7 +153,7 @@ export function DesignText({ page, item, as: Tag = 'p', children, className = ''
   return (
     <ScrollReveal
       className="text-position"
-      style={{ left: `${left / canvasWidth * 100}%`, top: percent(top), width: `${width / canvasWidth * 100}%` }}
+      style={{ left: `${left / canvasWidth * 100}%`, top: page === 2 ? `${top / canvasHeight * 100}%` : percent(top), width: `${width / canvasWidth * 100}%` }}
       delay={delay}
     >
       <Tag
