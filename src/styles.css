@@ -134,12 +134,19 @@ address.design-text { font-style: normal; line-height: 1.15; }
     animation: dress-butterfly-flutter 1.42s ease-in-out infinite paused;
   }
   .p7-butterfly-upper { --wing-axis: 27deg; }
-  .p7-butterfly-lower { --wing-axis: -17deg; animation-delay: -.7s; }
+  .p7-butterfly-lower {
+    --wing-axis: -17deg;
+    animation-delay: var(--butterfly-offset, -.71s);
+  }
+  :is(#location, #dress-code, #countdown) { --butterfly-offset: -.24s; }
+  :is(#ninangs, #health-protocol) { --butterfly-offset: 0s; }
   .flower-sway { animation: flower-sway 5.8s ease-in-out infinite paused; }
   .page-art:nth-child(even) .flower-sway { animation-delay: -2.9s; }
   .gift-wiggle { animation: gift-wiggle 2.8s ease-in-out infinite paused; }
   .portrait-frame { animation: portrait-turn 22s linear infinite paused; }
-  [data-in-view="true"] :is(.page-butterfly, .flower-sway, .gift-wiggle, .portrait-frame) {
+  /* Run each pair on the same clock even when the butterflies enter view separately. */
+  .design-page:has([data-in-view="true"] .page-butterfly) .page-butterfly,
+  [data-in-view="true"] :is(.flower-sway, .gift-wiggle, .portrait-frame) {
     animation-play-state: running;
   }
 }
