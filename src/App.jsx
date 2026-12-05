@@ -119,7 +119,7 @@ function DressCode() {
     <Panel page={7}>
       <Heading page={7} />
       <DesignText page={7} item="intro" className="design-intro" />
-      {dressLabels.map((item, index) => <DesignText page={7} item={item} className="attire-label" key={item} delay={(index % 3) * .04} />)}
+      {dressLabels.map((item, index) => <DesignText page={7} item={item} className={item === 'godparents' ? 'attire-label godparents-label' : 'attire-label'} key={item} delay={(index % 3) * .04} />)}
     </Panel>
   )
 }
@@ -140,8 +140,8 @@ function GiftGuide() {
     <Panel page={9}>
       <Heading page={9} />
       <DesignText page={9} item="intro" className="design-intro" />
-      {giftItems.map((item, index) => <DesignText page={9} item={item} className="gift-label" key={item} delay={(index % 4) * .035} />)}
-      <DesignText page={9} item="closing" className="design-intro" />
+      {giftItems.map((item, index) => <DesignText page={9} item={item} className={index < 4 ? 'gift-label' : 'gift-label gift-label-lower'} key={item} delay={(index % 4) * .035} />)}
+      <DesignText page={9} item="closing" className="design-intro gift-closing" />
     </Panel>
   )
 }

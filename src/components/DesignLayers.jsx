@@ -5,6 +5,7 @@ import ScrollReveal from './ScrollReveal.jsx'
 const canvasWidth = 397
 const canvasHeight = 559
 const percent = (value) => `${value / canvasWidth * 100}cqw`
+const scaledTop = (fraction) => `calc(var(--layout-height) * ${fraction})`
 const imageNames = {
   'p3-portrait': 'Akira Elise asleep among lavender flowers',
   'p4-venue': 'Watercolor illustration of Fitzgerald’s Event Venue and Rental',
@@ -85,7 +86,9 @@ const bandCuts = {
   'p4-flowers': [0, .5, 1],
   'p5-flowers': [0, .3, .6, 1],
   'p6-flowers': [0, .25, .55, 1],
+  'p7-swatches': [0, .5, 1],
   'p8-flowers': [0, .5, 1],
+  'p9-gifts': [0, .55, 1],
   'p10-flowers': [0, .5, 1],
   'p11-flowers-top': [0, .45, 1],
   'p11-flowers-bottom': [0, .4, .7, 1],
@@ -108,7 +111,7 @@ export function DesignArtwork({ page }) {
       const bandTop = top + height * start
       const bandHeight = height * (cuts[band + 1] - start)
       const bandHeightCss = percent(bandHeight / 100 * canvasHeight)
-      let y = percent(bandTop / 100 * canvasHeight)
+      let y = scaledTop(bandTop / 100)
       if (name === 'p2-wreath') y = `calc(${top + height}% - ${bandHeightCss})`
       else if (page === 2) y = `${bandTop}%`
       return (
@@ -117,7 +120,9 @@ export function DesignArtwork({ page }) {
           className="page-art"
           style={{
             left: `${left}%`,
-            top: offset ? `calc(${y} + var(--extra-height))` : y,
+            top: offset ? `calc(${y} + var(--extra-height))` : name === 'p9-gifts' && band === 0
+              ? `calc(${y} + var(--gift-top-row-offset))`
+              : y,
             width: `${width}%`,
             height: bandHeightCss,
           }}
@@ -158,7 +163,7 @@ export function DesignText({ page, item, as: Tag = 'p', children, className = ''
   return (
     <ScrollReveal
       className="text-position"
-      style={{ left: `${left / canvasWidth * 100}%`, top: page === 2 ? `${top / canvasHeight * 100}%` : percent(top), width: `${width / canvasWidth * 100}%` }}
+      style={{ left: `${left / canvasWidth * 100}%`, top: page === 2 ? `${top / canvasHeight * 100}%` : scaledTop(top / canvasHeight), width: `${width / canvasWidth * 100}%` }}
       delay={delay}
     >
       <Tag
