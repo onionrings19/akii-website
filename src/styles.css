@@ -163,10 +163,36 @@ address.design-text { font-style: normal; line-height: 1.15; }
 .health-copy .design-run { display: block; white-space: normal; }
 .health-copy .design-run + .design-run { margin-top: .16em; }
 .gift-label {
-  font-size: max(.56rem, var(--size));
-  line-height: 1.04;
-  letter-spacing: .035em;
+  font-size: max(.625rem, var(--size));
+  line-height: 1.08;
 }
+.monetary-gift-position {
+  position: absolute;
+  z-index: 1;
+  top: 46.5cqw;
+  inset-inline: 21%;
+}
+.monetary-gift-card {
+  display: grid;
+  justify-items: center;
+  gap: .65cqw;
+  border: 1px solid #ebc8d1;
+  border-radius: 4cqw;
+  padding: 1.5cqw;
+  background: #fff7f8;
+  color: var(--focus);
+  line-height: 1.08;
+}
+.monetary-gift-card figcaption span { display: block; }
+.monetary-gift-name { font-size: max(.8rem, 4cqw); font-weight: 700; }
+.monetary-gift-account, .monetary-gift-fees { font-size: max(.65rem, 2.8cqw); }
+.monetary-gift-qr {
+  display: block;
+  width: 46cqw;
+  height: auto;
+  background: white;
+}
+.monetary-gift-message { font-size: max(.8rem, var(--size)); }
 
 .cover {
   display: grid;
@@ -369,7 +395,6 @@ address.design-text { font-style: normal; line-height: 1.15; }
 @media (max-width: 370px) {
   .dedication-name { letter-spacing: .08em; }
   .sponsor-list { letter-spacing: .065em; }
-  .gift-label { letter-spacing: 0; }
   .rsvp-position { inset-inline: 19%; }
 }
 

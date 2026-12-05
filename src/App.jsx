@@ -9,31 +9,46 @@ import ScrollReveal from './components/ScrollReveal.jsx'
 import { DesignArtwork, DesignText } from './components/DesignLayers.jsx'
 import { eventDate, venueQuery, ninangs, ninongs } from './invitation.js'
 
-const sections = ['dedication', 'verse', 'location', 'ninangs', 'ninongs', 'dress-code', 'health-protocol', 'gift-guide', 'countdown', 'rsvp']
+const sections = new Map([
+  [2, 'dedication'],
+  [3, 'verse'],
+  [4, 'location'],
+  [5, 'ninangs'],
+  [6, 'ninongs'],
+  [7, 'dress-code'],
+  [8, 'health-protocol'],
+  [9, 'gift-guide'],
+  ['monetary-gift', 'monetary-gift'],
+  [10, 'countdown'],
+  [11, 'rsvp'],
+])
+const pageOrder = [...sections.keys()]
+const sectionIds = new Set(sections.values())
 
-const stripedPages = new Set([2, 3, 5, 7, 9, 11])
+const stripedPages = new Set([2, 3, 5, 7, 9, 'monetary-gift', 11])
 
 function changesPaper(from, to) {
-  return from >= 2 && to <= 11 && stripedPages.has(from) !== stripedPages.has(to)
+  return sections.has(from) && sections.has(to) && stripedPages.has(from) !== stripedPages.has(to)
 }
 
 function Panel({ page, children }) {
-  const id = sections[page - 2]
+  const id = sections.get(page)
+  const index = pageOrder.indexOf(page)
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={stripedPages.has(page) ? 'striped-section' : undefined}>
-      {changesPaper(page - 1, page) && <div className="paper-spacing" aria-hidden="true" />}
+      {changesPaper(pageOrder[index - 1], page) && <div className="paper-spacing" aria-hidden="true" />}
       <div className="design-page">
         {page === 11 && <div className="rsvp-paper" aria-hidden="true"><div /><div /><div /></div>}
         <DesignArtwork page={page} />
         {children}
       </div>
-      {changesPaper(page, page + 1) && <div className="paper-spacing" aria-hidden="true" />}
+      {changesPaper(page, pageOrder[index + 1]) && <div className="paper-spacing" aria-hidden="true" />}
     </section>
   )
 }
 
 function Heading({ page, className = '' }) {
-  return <DesignText as="h2" id={`${sections[page - 2]}-title`} page={page} item="title" className={`page-heading ${className}`} />
+  return <DesignText as="h2" id={`${sections.get(page)}-title`} page={page} item="title" className={`page-heading ${className}`} />
 }
 
 function Dedication() {
@@ -131,6 +146,33 @@ function GiftGuide() {
   )
 }
 
+function MonetaryGift() {
+  return (
+    <Panel page="monetary-gift">
+      <Heading page="monetary-gift" />
+      <ScrollReveal className="monetary-gift-position">
+        <figure className="monetary-gift-card">
+          <figcaption>
+            <span className="monetary-gift-name">Krystal Dawn Laviña</span>
+            <span className="monetary-gift-account">Maya · +63 *** *** 4779</span>
+          </figcaption>
+          <img
+            className="monetary-gift-qr"
+            src="/layout/monetary-gift-qr.png"
+            alt="Maya and InstaPay QR code for a monetary gift"
+            width="184"
+            height="184"
+            loading="lazy"
+            decoding="async"
+          />
+          <p className="monetary-gift-fees">Transfer fees may apply</p>
+        </figure>
+      </ScrollReveal>
+      <DesignText page="monetary-gift" item="message" className="monetary-gift-message" />
+    </Panel>
+  )
+}
+
 function EventCountdown() {
   return (
     <Panel page={10}>
@@ -155,7 +197,7 @@ function InvitationRsvp() {
 
 function Invitation() {
   const music = useBackgroundMusic()
-  const [phase, setPhase] = useState(() => sections.includes(window.location.hash.slice(1)) ? 'open' : 'closed')
+  const [phase, setPhase] = useState(() => sectionIds.has(window.location.hash.slice(1)) ? 'open' : 'closed')
   const openedFromCover = useRef(false)
 
   useLayoutEffect(() => {
@@ -167,7 +209,7 @@ function Invitation() {
     }
 
     const hash = window.location.hash.slice(1)
-    if (sections.includes(hash)) document.getElementById(hash)?.scrollIntoView()
+    if (sectionIds.has(hash)) document.getElementById(hash)?.scrollIntoView()
   }, [phase])
 
   return (
@@ -194,6 +236,7 @@ function Invitation() {
           <DressCode />
           <HealthProtocol />
           <GiftGuide />
+          <MonetaryGift />
           <EventCountdown />
           <InvitationRsvp />
         </>
