@@ -45,10 +45,11 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
 
 .design-page {
   --extra-height: 0px;
+  --layout-height: 140.806cqw;
   position: relative;
   isolation: isolate;
   overflow: clip;
-  height: calc(140.806cqw + var(--extra-height));
+  height: calc(var(--layout-height) + var(--extra-height));
   background: #fff;
 }
 .striped-section .design-page {
@@ -83,7 +84,10 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   font-size: max(1.5rem, calc(var(--size) * 1.12));
   letter-spacing: .075em;
 }
-.design-intro { line-height: 1.02; }
+.design-intro {
+  font-size: max(.84rem, var(--size));
+  line-height: 1.1;
+}
 .dedication-label {
   font-family: var(--font-display);
   font-size: max(.9rem, var(--size));
@@ -95,7 +99,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   line-height: 1;
 }
 .dedication-name:focus { outline: none; }
-.dedication-venue { line-height: 1.02; }
+.dedication-venue { font-size: max(.86rem, var(--size)); line-height: 1.08; }
 .dedication-venue span { font-weight: 500; }
 #dedication {
   display: grid;
@@ -109,11 +113,15 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
     width: calc(100% + 14cqw);
     margin-inline: -7cqw;
   }
-  #dedication .design-text { font-size: max(.82rem, calc(var(--size) * 1.2)); }
+  #dedication .design-text { font-size: max(.88rem, calc(var(--size) * 1.2)); }
   #dedication .dedication-label { font-size: max(1rem, calc(var(--size) * 1.24)); }
   #dedication .dedication-name { font-size: max(1.85rem, calc(var(--size) * 1.33)); }
 }
-.verse-copy { line-height: 1.15; }
+.verse-copy {
+  font-size: max(.82rem, var(--size));
+  line-height: 1.16;
+  letter-spacing: .045em;
+}
 .verse-copy cite { font-style: normal; }
 
 .venue-heading { line-height: 1; }
@@ -124,14 +132,15 @@ button, a, input { -webkit-tap-highlight-color: transparent; outline-offset: 3px
   letter-spacing: .075em;
   line-height: 1;
 }
-address.design-text { font-style: normal; line-height: 1.15; }
+address.design-text { font-size: max(.84rem, var(--size)); font-style: normal; line-height: 1.15; letter-spacing: .055em; }
 .map-link { display: inline-block; padding: .3rem .45rem; margin-top: -.26rem; text-decoration: underline; text-underline-offset: .2em; }
+#location .map-link { font-size: max(.8rem, var(--size)); }
 .map-link:hover { color: var(--focus); }
 
-.sponsor-list { list-style: none; letter-spacing: .105em; font-size: max(.65rem, var(--size)); }
-.sponsor-list li { line-height: 4.18cqw; }
-#ninongs .sponsor-list li { line-height: 4.63cqw; }
-.attire-label { line-height: 1.06; }
+.sponsor-list { list-style: none; letter-spacing: .08em; font-size: max(.72rem, var(--size)); }
+.sponsor-list li { line-height: max(.79rem, 4.18cqw); }
+#ninongs .sponsor-list li { line-height: max(.85rem, 4.63cqw); }
+.attire-label { font-size: max(.78rem, var(--size)); line-height: 1.1; letter-spacing: .06em; }
 @media (prefers-reduced-motion: no-preference) {
   .page-butterfly {
     animation: dress-butterfly-flutter 1.42s ease-in-out infinite paused;
@@ -159,17 +168,48 @@ address.design-text { font-style: normal; line-height: 1.15; }
     transform: rotate(var(--wing-axis)) rotateY(46deg) rotate(calc(-1 * var(--wing-axis)));
   }
 }
-.health-copy, .health-copy .design-run { line-height: 1.02; }
+.health-copy, .health-copy .design-run { line-height: 1.08; }
 .health-copy .design-run { display: block; white-space: normal; }
+.health-copy .design-run:first-child { font-size: max(.8rem, var(--size)); }
+.health-copy .design-run:last-child { font-size: max(.76rem, var(--size)); }
 .health-copy .design-run + .design-run { margin-top: .16em; }
+.gift-label, .gift-label .design-run {
+  font-family: var(--font-display);
+  font-size: max(.65rem, var(--size));
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: .07em;
+  white-space: pre;
+}
 .gift-label {
-  font-size: max(.625rem, var(--size));
-  line-height: 1.08;
+  position: relative;
+  left: 50%;
+  width: max-content;
+  min-width: 100%;
+  transform: translateX(-50%);
+}
+.gift-label .design-run { display: block; }
+.gift-label .design-run + .design-run {
+  font-size: max(.53rem, var(--size));
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+#gift-guide .design-page {
+  --gift-top-row-offset: 2.6cqw;
+  --layout-height: 147cqw;
+}
+#gift-guide .design-intro:not(.gift-closing) { text-wrap: balance; }
+.gift-closing {
+  position: relative;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  white-space: pre;
 }
 .monetary-gift-position {
   position: absolute;
   z-index: 1;
-  top: 46.5cqw;
+  top: calc(var(--layout-height) * .33);
   inset-inline: 21%;
 }
 .monetary-gift-card {
@@ -185,14 +225,14 @@ address.design-text { font-style: normal; line-height: 1.15; }
 }
 .monetary-gift-card figcaption span { display: block; }
 .monetary-gift-name { font-size: max(.8rem, 4cqw); font-weight: 700; }
-.monetary-gift-account, .monetary-gift-fees { font-size: max(.65rem, 2.8cqw); }
+.monetary-gift-account, .monetary-gift-fees { font-size: max(.72rem, 3.05cqw); }
 .monetary-gift-qr {
   display: block;
   width: 46cqw;
   height: auto;
   background: white;
 }
-.monetary-gift-message { font-size: max(.8rem, var(--size)); }
+.monetary-gift-message { font-size: max(.85rem, var(--size)); }
 
 .cover {
   display: grid;
@@ -216,7 +256,7 @@ address.design-text { font-style: normal; line-height: 1.15; }
   position: absolute;
   inset: 91.45% 20% auto;
   color: #211d1c;
-  font-size: max(.72rem, 2.6cqw);
+  font-size: max(.8rem, 2.8cqw);
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: .19em;
@@ -268,7 +308,7 @@ address.design-text { font-style: normal; line-height: 1.15; }
 
 .countdown-position {
   position: absolute;
-  top: 50.5cqw;
+  top: 52.5cqw;
   left: 16.6%;
   width: 68%;
 }
@@ -285,7 +325,7 @@ address.design-text { font-style: normal; line-height: 1.15; }
 .countdown dt {
   text-transform: uppercase;
   margin-top: .58em;
-  font: 500 max(.56rem, 2.6cqw)/1 ui-monospace, monospace;
+  font: 500 max(.65rem, 2.85cqw)/1 ui-monospace, monospace;
   color: var(--rose);
 }
 .countdown dd {
@@ -351,12 +391,12 @@ address.design-text { font-style: normal; line-height: 1.15; }
   color: var(--peach);
   text-align: left;
   cursor: pointer;
-  font-size: max(.77rem, 3.02cqw);
+  font-size: max(.86rem, 3.32cqw);
   font-style: italic;
 }
 .rsvp-choice.selected { color: var(--focus); }
 .rsvp-choice input { accent-color: var(--focus); }
-.rsvp-deadline { margin-top: .5em; color: var(--peach); font-size: max(.69rem, 2.4cqw); font-style: italic; }
+.rsvp-deadline { margin-top: .5em; color: var(--peach); font-size: max(.8rem, 3.05cqw); font-style: italic; }
 .rsvp-contact {
   display: grid;
   gap: .45rem;
@@ -392,10 +432,33 @@ address.design-text { font-style: normal; line-height: 1.15; }
 .rsvp-contact .action { justify-self: center; cursor: pointer; }
 .rsvp-status:not(:empty) { margin: .33rem 0 0; color: var(--focus); font-weight: 700; line-height: 1.04; }
 
-@media (max-width: 370px) {
+@media (max-width: 375px) {
   .dedication-name { letter-spacing: .08em; }
-  .sponsor-list { letter-spacing: .065em; }
-  .rsvp-position { inset-inline: 19%; }
+  .sponsor-list { letter-spacing: .035em; white-space: nowrap; }
+  :is(#location, #countdown, #monetary-gift) .design-page { --layout-height: 151cqw; }
+  #dress-code .design-page { --layout-height: 164cqw; }
+  #health-protocol .design-page { --layout-height: 173cqw; }
+  #health-protocol .page-heading { white-space: nowrap; }
+  #gift-guide .design-page {
+    --gift-top-row-offset: 7.7cqw;
+    --layout-height: 180cqw;
+  }
+  #gift-guide .design-intro { font-size: max(.81rem, var(--size)); }
+  .gift-label, .gift-label .design-run { letter-spacing: .015em; }
+  .gift-label .design-run:first-child { min-height: 2.32em; }
+  .gift-label .design-run + .design-run { font-size: max(.49rem, var(--size)); letter-spacing: 0; }
+  .gift-label-lower { margin-top: -5.4cqw; }
+  #gift-guide .gift-closing { margin-top: -4.6cqw; }
+  .godparents-label { margin-top: 4cqw; }
+  .countdown-position { top: 57cqw; }
+  .rsvp-position { top: 64cqw; inset-inline: 18%; }
+  #health-protocol .page-art:has(img[src="/layout/p8-care-second.webp"]) { margin-top: 2cqw; }
+  #countdown .page-art:has(img[src="/layout/p10-portrait.webp"]) { margin-top: 6cqw; }
+  #rsvp .page-art:has(img[src="/layout/p11-portrait.webp"]) { margin-top: 10cqw; }
+}
+
+@media (max-width: 320px) {
+  .gift-label-lower { letter-spacing: -.02em; }
 }
 
 .art-band { position: relative; width: 100%; height: 100%; overflow: clip; }
