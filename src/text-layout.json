@@ -50,16 +50,20 @@
     "closing": {"box":[95.05,478.28,197.28],"runs":[{"text":"Your love and understanding mean the world to us. Thank you for keeping our little one safe! ♡","fontSize":10.77,"color":"#fda78c","italic":true,"height":1}]}
   },
   "9": {
-    "formula": {"box":[82.02,320.46,60.31],"runs":[{"text":"Similac \nTimmiCare \n(0–12 months)","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
-    "clothes": {"box":[140.93,320.46,60.31],"runs":[{"text":"Clothes\n(6 months up)","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
-    "cash": {"box":[199.86,320.46,60.31],"runs":[{"text":"Cash\nGift","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
-    "mustela": {"box":[255.84,320.46,60.31],"runs":[{"text":"Mustela\nProducts","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
-    "toys": {"box":[87.87,429.38,60.31],"runs":[{"text":"Educational\nToys","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
-    "wipes": {"box":[162.56,429.38,60.31],"runs":[{"text":"Kleenfant \nWipes","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
-    "diapers": {"box":[243.01,429.38,60.31],"runs":[{"text":"Hoppi Diaper\n(Small Size)","fontSize":6.13,"color":"#f7899c","spacing":0.107,"height":1.25}]},
+    "formula": {"box":[70,313,60],"runs":[{"text":"Similac\nTimmiCare\n(0–12 months)","fontSize":8.3,"color":"#9b4861","height":1.1}]},
+    "clothes": {"box":[136,313,60],"runs":[{"text":"Clothes\n(6 months up)","fontSize":8.3,"color":"#9b4861","height":1.1}]},
+    "cash": {"box":[202,313,60],"runs":[{"text":"Cash\nGift","fontSize":8.3,"color":"#9b4861","height":1.1}]},
+    "mustela": {"box":[265,313,60],"runs":[{"text":"Mustela\nProducts","fontSize":8.3,"color":"#9b4861","height":1.1}]},
+    "toys": {"box":[78,429,67],"runs":[{"text":"Educational\nToys","fontSize":8.3,"color":"#9b4861","height":1.1}]},
+    "wipes": {"box":[163,429,71],"runs":[{"text":"Kleenfant Lite\nUnscented\nBaby Wipes","fontSize":8.3,"color":"#9b4861","height":1.1}]},
+    "diapers": {"box":[249,429,75],"runs":[{"text":"HOPPI\nThe Play Diapers\nMedium Size","fontSize":8.3,"color":"#9b4861","height":1.1}]},
     "title": {"box":[112.57,128.42,171.7],"runs":[{"text":"Gift Guide","fontSize":25.8,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
     "intro": {"box":[70.19,191.8,252.66],"runs":[{"text":"Your presence is the sweetest gift of all! But if you wish to bring a little something, here are a few thoughtful ideas for our baby girl.","fontSize":10.67,"color":"#fda78c","italic":true,"height":1}]},
-    "closing": {"box":[127.48,467.05,141.9],"runs":[{"text":"Every little gift is appreciated, but your love \nand prayers mean the most!","fontSize":10.67,"color":"#fda78c","italic":true,"height":1}]}
+    "closing": {"box":[112,477,173],"runs":[{"text":"Every little gift is appreciated, but your love and prayers mean the most!","fontSize":10.67,"color":"#fda78c","italic":true,"height":1}]}
+  },
+  "monetary-gift": {
+    "title": {"box":[75,121,247],"runs":[{"text":"Monetary Gift","fontSize":28,"color":"#9b4861","script":true,"height":1}]},
+    "message": {"box":[104.5,442,188],"runs":[{"text":"If you wish to send a monetary gift for our little princess, you may scan the QR code above.","fontSize":12,"color":"#8d475c","italic":true,"height":1.08}]}
   },
   "10": {
     "title": {"box":[108.33,116.08,182.1],"runs":[{"text":"Countdown","fontSize":30,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},

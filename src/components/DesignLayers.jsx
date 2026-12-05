@@ -36,7 +36,8 @@ const butterflyPositions = {
   5: [[16, 15], [72, 81]],
   6: [[77, 14], [6, 76]],
   8: [[84, 36], [7, 53]],
-  9: [[27, 17], [8, 58]],
+  9: [[7, 12], [78, 91]],
+  'monetary-gift': [[7, 12], [78, 91]],
   10: [[76, 15], [8, 53]],
   11: [[82, 42], [8, 67]],
 }
@@ -95,7 +96,7 @@ export function DesignArtwork({ page }) {
     const [name, left, top, width, height] = layer
     if (name.endsWith('-paper')) {
       // These exports include a thin white rim at the bottom. Extend them just past the clip.
-      const fillHeight = [7, 9].includes(page) ? '100.25%' : '100%'
+      const fillHeight = ['p7-paper', 'p9-paper'].includes(name) ? '100.25%' : '100%'
       return <ArtLayer key={name} layer={layer} eager={page === 2} fillHeight={fillHeight} />
     }
 
