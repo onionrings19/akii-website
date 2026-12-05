@@ -194,6 +194,7 @@ address.design-text { font-size: max(.84rem, var(--size)); font-style: normal; l
   letter-spacing: .03em;
   white-space: nowrap;
 }
+.gift-label-lower { margin-top: -1.8cqw; }
 #gift-guide .design-page {
   --gift-top-row-offset: 2.6cqw;
   --layout-height: 147cqw;
@@ -352,7 +353,13 @@ address.design-text { font-size: max(.84rem, var(--size)); font-style: normal; l
   padding-bottom: calc(clamp(40px, 12cqw, 68px) + env(safe-area-inset-bottom, 0px));
   background: #fbebec url("/layout/p11-paper-bottom-edge.webp") center bottom / 100% auto repeat-y;
 }
-#rsvp .design-page:has(.rsvp-contact) { --extra-height: 13.5rem; }
+#rsvp .design-page {
+  --rsvp-portrait-clearance: max(0px, calc(8.5rem - 29cqw));
+  --extra-height: var(--rsvp-portrait-clearance);
+}
+#rsvp .design-page:has(.rsvp-contact) {
+  --extra-height: calc(13.5rem + var(--rsvp-portrait-clearance));
+}
 .rsvp-paper {
   position: absolute;
   inset: 0;
@@ -447,18 +454,21 @@ address.design-text { font-size: max(.84rem, var(--size)); font-style: normal; l
   .gift-label, .gift-label .design-run { letter-spacing: .015em; }
   .gift-label .design-run:first-child { min-height: 2.32em; }
   .gift-label .design-run + .design-run { font-size: max(.49rem, var(--size)); letter-spacing: 0; }
-  .gift-label-lower { margin-top: -5.4cqw; }
-  #gift-guide .gift-closing { margin-top: -4.6cqw; }
+  .gift-label-lower { margin-top: -6.3cqw; }
+  #gift-guide .gift-closing { margin-top: -2cqw; }
   .godparents-label { margin-top: 4cqw; }
   .countdown-position { top: 57cqw; }
   .rsvp-position { top: 64cqw; inset-inline: 18%; }
   #health-protocol .page-art:has(img[src="/layout/p8-care-second.webp"]) { margin-top: 2cqw; }
   #countdown .page-art:has(img[src="/layout/p10-portrait.webp"]) { margin-top: 6cqw; }
-  #rsvp .page-art:has(img[src="/layout/p11-portrait.webp"]) { margin-top: 10cqw; }
 }
 
 @media (max-width: 320px) {
   .gift-label-lower { letter-spacing: -.02em; }
+  #gift-guide .gift-closing {
+    font-size: max(.77rem, var(--size));
+    letter-spacing: -.016em;
+  }
 }
 
 .art-band { position: relative; width: 100%; height: 100%; overflow: clip; }

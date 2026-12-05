@@ -59,11 +59,11 @@
     "diapers": {"box":[245,429,83],"runs":[{"text":"HOPPI – The\nPlay Diapers\nMedium Size","fontSize":9.35,"color":"#f7899c"}]},
     "title": {"box":[112.57,128.42,171.7],"runs":[{"text":"Gift Guide","fontSize":25.8,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
     "intro": {"box":[56.5,181.5,284],"runs":[{"text":"Your presence is the sweetest gift of all! But if you wish to bring a little something, here are a few thoughtful ideas for our baby girl.","fontSize":13.5,"color":"#fda78c","italic":true,"height":1}]},
-    "closing": {"box":[115,487,167],"runs":[{"text":"Every little gift is appreciated,\nbut your love and prayers\nmean the most!","fontSize":13,"color":"#fda78c","italic":true,"height":1}]}
+    "closing": {"box":[115,475,167],"runs":[{"text":"Every little gift is appreciated,\nbut your love and prayers\nmean the most!","fontSize":13,"color":"#fda78c","italic":true,"height":1}]}
   },
   "monetary-gift": {
-    "title": {"box":[75,121,247],"runs":[{"text":"Monetary Gift","fontSize":28,"color":"#9b4861","script":true,"height":1}]},
-    "message": {"box":[103,442,191],"runs":[{"text":"If you wish to send a monetary gift for our little princess, you may scan the QR code above.","fontSize":13.5,"color":"#8d475c","italic":true,"height":1.08}]}
+    "title": {"box":[75,121,247],"runs":[{"text":"Monetary Gift","fontSize":28,"color":"#f7899c","script":true,"height":1}]},
+    "message": {"box":[103,442,191],"runs":[{"text":"If you wish to send a monetary gift for our little princess, you may scan the QR code above.","fontSize":13.5,"color":"#f7899c","italic":true,"height":1.08}]}
   },
   "10": {
     "title": {"box":[108.33,116.08,182.1],"runs":[{"text":"Countdown","fontSize":30,"color":"#f7899c","script":true,"spacing":0.12,"height":1}]},
